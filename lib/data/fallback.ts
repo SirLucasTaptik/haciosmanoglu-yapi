@@ -15,7 +15,7 @@ export const DEFAULT_HERO = {
 export const DEFAULT_ABOUT = {
   // Paragraflar boş satırla (\n\n) ayrılır.
   history: [
-    "Hacıosmanoğlu Yapı, 1984 yılında kurucumuz İrfan Cem Hacıosmanoğlu tarafından Bakırköy'de kuruldu. Etik değerlerden ve dürüstlükten hiçbir zaman ödün vermeyen anlayışıyla attığı temeller, firmamızın bugün hâlâ üzerinde yükseldiği en sağlam zemindir.",
+    "Hacıosmanoğlu Yapı, 1984 yılında kurucumuz İrfan Cem Hacıosmanoğlu tarafından kuruldu. Etik değerlerden ve dürüstlükten hiçbir zaman ödün vermeyen anlayışıyla attığı temeller, firmamızın bugün hâlâ üzerinde yükseldiği en sağlam zemindir.",
     "Bu köklü mirası ikinci nesilde devralan Ömer Faruk Hacıosmanoğlu, yenilikçi ve vizyoner atılımlarıyla firmayı daha da ileriye taşıdı. Modern mühendislik çözümleri, şeffaf süreç yönetimi ve kentsel dönüşümdeki güncel uygulamalarla Hacıosmanoğlu Yapı, bugün İstanbul genelinde projelerine devam ediyor.",
     "40 yılı aşkın tecrübemizle amacımız hiç değişmedi: riskli yapılarını güvenli ve değerli konutlara dönüştürmek isteyen ailelere, süreci baştan sona şeffaf ve öngörülebilir kılan güvenilir bir yol arkadaşı olmak.",
   ].join("\n\n"),
