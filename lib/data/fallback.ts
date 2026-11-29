@@ -33,4 +33,6 @@ export const DEFAULT_CONTACT = {
   whatsappNumber: "905337737180",
   email: "farukhaciosmanoglu@ymail.com",
   address: "İncirli Cd. 11, 34145 Bakırköy / İstanbul",
+  // Google işletme profili (HACIOSMANOĞLU YAPI) — konum, yol tarifi ve yorumlar
+  googleProfileUrl: "https://share.google/buOqU8jojIx5H6NN9",
 };

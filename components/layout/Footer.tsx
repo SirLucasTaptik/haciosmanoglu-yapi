@@ -10,6 +10,14 @@ export async function Footer() {
       <p className="mt-1 text-xs text-inkMuted">
         {contact.phone} · {contact.email}
       </p>
+      <a
+        href={contact.googleProfileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-block text-xs font-semibold text-gold hover:underline"
+      >
+        Google&apos;da bizi bulun
+      </a>
       <p className="mt-4 font-mono text-[10px] text-inkMuted/70">
         © {new Date().getFullYear()} {contact.companyName} — Tüm hakları saklıdır.
       </p>
