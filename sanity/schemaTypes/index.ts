@@ -5,6 +5,7 @@ import { homepageHero } from "./homepageHero";
 import { aboutContent } from "./aboutContent";
 import { contactInfo } from "./contactInfo";
 import { siteSettings } from "./siteSettings";
+import { testimonial } from "./testimonial";
 import { seo } from "./seo";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -15,6 +16,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     aboutContent,
     contactInfo,
     siteSettings,
+    testimonial,
     // Reusable objects
     seo,
   ],

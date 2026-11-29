@@ -66,9 +66,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         {project.status === "ongoing" && (
           <div className="mt-6 max-w-sm">
             <ProgressBar value={project.progressPercentage} />
-            <p className="mt-1.5 font-mono text-xs text-gold-dark">
-              %{project.progressPercentage} tamamlandı
-            </p>
+            <p className="mt-1.5 font-mono text-xs text-gold-dark">%{project.progressPercentage} tamamlandı</p>
           </div>
         )}
 
@@ -79,9 +77,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         <Button href="/iletisim" className="mt-8">
           Bu Proje İçin Bilgi Al
         </Button>
-
-        <Footer />
       </div>
+      <Footer />
     </div>
   );
 }

@@ -29,6 +29,12 @@ export const projectBySlugQuery = groq`
 
 export const allProjectSlugsQuery = groq`*[_type == "project" && defined(slug.current)]{"slug": slug.current}`;
 
+export const testimonialsQuery = groq`
+  *[_type == "testimonial" && defined(text)] | order(coalesce(order, 999) asc, _createdAt desc)[0...6]{
+    _id, name, text, rating, project, source
+  }
+`;
+
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]`;
 export const homepageHeroQuery = groq`*[_type == "homepageHero"][0]`;
 export const aboutContentQuery = groq`*[_type == "aboutContent"][0]`;

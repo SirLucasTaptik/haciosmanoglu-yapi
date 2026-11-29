@@ -18,11 +18,7 @@ const FILTERS = [
   { id: "completed", label: "Tamamlanan" },
 ] as const;
 
-export default async function ProjectsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ status?: string }>;
-}) {
+export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status: statusParam } = await searchParams;
   const status = statusParam === "completed" ? "completed" : "ongoing";
   const projects = await getProjectsByStatus(status);
@@ -45,7 +41,7 @@ export default async function ProjectsPage({
                 "rounded-full px-4 py-2 text-sm font-medium transition-colors",
                 status === f.id
                   ? "bg-gold text-obsidian"
-                  : "border border-black/10 text-inkMuted hover:border-gold/50 hover:text-ink"
+                  : "border border-black/10 text-inkMuted hover:border-gold/50 hover:text-ink",
               )}
             >
               {f.label}
@@ -68,9 +64,8 @@ export default async function ProjectsPage({
             ) eklendikçe burada görünecek.
           </p>
         )}
-
-        <Footer />
       </div>
+      <Footer />
     </div>
   );
 }

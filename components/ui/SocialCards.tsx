@@ -10,7 +10,7 @@ export function SocialCards({ instagramUrl, facebookUrl }: SocialCardsProps) {
   if (!instagramUrl && !facebookUrl) return null;
 
   return (
-    <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 text-left sm:grid-cols-2">
+    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 text-left sm:grid-cols-2">
       {instagramUrl && (
         <a
           href={instagramUrl}
