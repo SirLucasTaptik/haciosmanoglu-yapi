@@ -1,6 +1,6 @@
 # Hacıosmanoğlu Yapı — Kurumsal Web Sitesi
 
-Next.js 15 (App Router) + TypeScript + TailwindCSS + Sanity CMS + Resend.
+Next.js 15 (App Router) + TypeScript + TailwindCSS + Sanity CMS.
 
 ## Durum: Faz 3 tamamlandı (Entegrasyonlar) — proje teslime hazır
 
@@ -8,15 +8,14 @@ Next.js 15 (App Router) + TypeScript + TailwindCSS + Sanity CMS + Resend.
 |---|---|---|
 | 1 | Mimari, config, Sanity şemaları, tasarım tokenları | ✅ Tamamlandı |
 | 2 | Sayfalar & bileşenler (Home, About, Projeler, İletişim) | ✅ Tamamlandı |
-| 3 | Resend, canlı Sanity verisi, SEO dosyaları, animasyonlar | ✅ Tamamlandı |
+| 3 | Canlı Sanity verisi, SEO dosyaları, animasyonlar | ✅ Tamamlandı |
 
 ### Faz 3 notları
 
-- **İletişim formu artık gerçek.** `components/forms/ContactForm.tsx` →
-  `app/api/contact/route.ts` → Resend. Zod şeması (`lib/validation/contact.ts`)
-  hem istemci hem sunucu tarafında aynı doğrulamayı yapıyor. Spam koruması:
-  görünmez honeypot alanı + IP başına dakikada 3 istekle sınırlı bellek-içi
-  rate limiter.
+- **İletişim:** Form yok. `/iletisim` sayfasındaki "E-posta Gönder" butonu
+  ziyaretçinin e-posta uygulamasını, `lib/data/contactEmail.ts` içindeki
+  tüm alıcı adresleri, konu ve şablon metin dolu olarak açar (`mailto:`).
+  Alıcıları değiştirmek için yalnızca bu dosyayı düzenle.
 - **Sanity artık canlı veri kaynağı.** `lib/sanity/content.ts` tüm sayfaların
   çağırdığı tek nokta: `NEXT_PUBLIC_SANITY_PROJECT_ID` ayarlıysa Sanity'den
   GROQ ile çeker (`lib/sanity/queries.ts`) ve `lib/sanity/mappers.ts` ile
@@ -76,7 +75,7 @@ bölümünde kullanılmak üzere tasarlandı. Bkz. `app/globals.css`.
 ```bash
 npm install
 cp .env.example .env.local
-# .env.local içine Sanity ve Resend bilgilerini gir (aşağıya bak)
+# .env.local içine Sanity bilgilerini gir (aşağıya bak)
 npm run dev
 ```
 
@@ -89,20 +88,6 @@ npm run dev
    giderek şemaları görebilirsin.
 4. Admin, mobil tarayıcıdan `/studio` adresine giderek proje/görsel
    yükleyebilir (brief'teki "mobilden yönetim" gereksinimi).
-
-### Resend Kurulumu
-
-1. [resend.com](https://resend.com) üzerinde API anahtarı oluştur.
-2. `.env.local` → `RESEND_API_KEY` içine gir.
-3. Gönderim adresi `CONTACT_FORM_RECIPIENT` ile ayarlanır (varsayılan:
-   `farukhaciosmanoglu@ymail.com`).
-4. Test için: `npm run dev` → `/iletisim` → formu doldur. `RESEND_API_KEY`
-   girilmemişse Resend hata döner ve form kullanıcıya "doğrudan telefon/
-   WhatsApp ile ulaşın" mesajını gösterir — sessizce başarısız olmaz.
-5. Üretimde `haciosmanogluyapi.com`'u Resend panelinde doğruladıktan sonra
-   `RESEND_FROM_ADDRESS` değişkenini ayarla (örn.
-   `Hacıosmanoğlu Yapı <no-reply@haciosmanogluyapi.com>`). Ayarlanmadığı
-   sürece test amaçlı paylaşılan `onboarding@resend.dev` adresi kullanılır.
 
 ### Vercel'e Deploy
 
@@ -139,9 +124,6 @@ adresine gelen istekler `next.config.ts` içindeki yönlendirmeyle kalıcı
    SSL sertifikası otomatik oluşturulur.
 5. (İsteğe bağlı) **Google Search Console**'a
    `https://www.haciosmanogluyapi.com` ekle ve `/sitemap.xml`'i gönder.
-6. **Resend** → Domains → `haciosmanogluyapi.com` ekle; Resend'in verdiği
-   MX/TXT (SPF, DKIM) kayıtlarını aynı DNS paneline gir. Doğrulandıktan
-   sonra Vercel'e `RESEND_FROM_ADDRESS` değişkenini ekle.
 
 ### Sanity İçerik Girişi
 
@@ -171,19 +153,15 @@ veride kullanılıyor.
 ```
 app/                  # Next.js App Router sayfaları ve API route'ları
   studio/[[...tool]]/  # Gömülü Sanity Studio (/studio)
-  api/contact/         # Resend entegrasyonu (Zod doğrulama + rate limit)
   robots.ts            # Dinamik robots.txt
   sitemap.ts           # Dinamik sitemap.xml (projeler dahil)
   opengraph-image.tsx  # Dinamik OG paylaşım görseli
 components/
   ui/                  # Buton, kart, breadcrumb, zengin metin, skyline-bar vb.
   layout/              # Header, footer, mobil nav, WhatsApp butonu
-  forms/               # İletişim formu (client component)
 lib/
   sanity/              # client, image builder, GROQ sorguları, mapper'lar,
                        # content.ts (tüm sayfaların çağırdığı tek veri katmanı)
-  email/               # Resend gönderim mantığı
-  validation/          # Paylaşılan Zod şemaları (client + server ortak)
   data/
     staticContent.ts    # CMS'siz statik içerik (Neden Biz, Süreç adımları)
     fallback.ts         # Sanity boşken/kurulmadan önce gösterilen varsayılanlar
