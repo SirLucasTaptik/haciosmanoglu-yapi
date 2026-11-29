@@ -43,9 +43,6 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default async function RootLayout({
