@@ -77,6 +77,8 @@ export async function getContactInfo() {
     email: doc.email ?? DEFAULT_CONTACT.email,
     address: doc.address ?? DEFAULT_CONTACT.address,
     googleProfileUrl: doc.googleProfileUrl ?? DEFAULT_CONTACT.googleProfileUrl,
+    instagramUrl: doc.instagramUrl ?? DEFAULT_CONTACT.instagramUrl,
+    facebookUrl: doc.facebookUrl ?? DEFAULT_CONTACT.facebookUrl,
   };
 }
 

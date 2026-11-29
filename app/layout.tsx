@@ -66,7 +66,7 @@ export default async function RootLayout({
     },
     url: siteUrl,
     hasMap: contact.googleProfileUrl,
-    sameAs: [contact.googleProfileUrl],
+    sameAs: [contact.googleProfileUrl, contact.instagramUrl, contact.facebookUrl],
   };
 
   return (

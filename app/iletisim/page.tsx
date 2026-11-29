@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Phone, MessageCircle, Mail, MapPin, Navigation, Star } from "lucide-react";
+import { Phone, MessageCircle, Mail } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { LocationCard } from "@/components/ui/LocationCard";
 import { Footer } from "@/components/layout/Footer";
 import { getContactInfo } from "@/lib/sanity/content";
 import { CONTACT_MAILTO } from "@/lib/data/contactEmail";
@@ -62,32 +63,14 @@ export default async function ContactPage() {
           </a>
         </div>
 
-        <div className="mt-6 max-w-md rounded-3xl bg-canvasAlt p-6 md:p-8">
-          <p className="font-semibold text-ink">HACIOSMANOĞLU YAPI</p>
-          <div className="mt-2 flex items-start gap-3">
-            <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
-            <p className="text-sm text-inkMuted">{contact.address}</p>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={contact.googleProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-obsidian transition-transform hover:bg-gold-light active:scale-95"
-            >
-              <Navigation size={15} />
-              Yol Tarifi Al
-            </a>
-            <a
-              href={contact.googleProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-gold hover:text-gold"
-            >
-              <Star size={15} />
-              Google&apos;da Görüntüle
-            </a>
-          </div>
+        <div className="mt-14">
+          <SectionEyebrow>Konum</SectionEyebrow>
+          <h2 className="font-display text-display-md text-ink">Bizi ziyaret edin.</h2>
+          <LocationCard
+            address={contact.address}
+            googleProfileUrl={contact.googleProfileUrl}
+            className="mt-8 max-w-5xl"
+          />
         </div>
 
         <Footer />

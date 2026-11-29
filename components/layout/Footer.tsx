@@ -1,5 +1,6 @@
 import { getContactInfo } from "@/lib/sanity/content";
 import { GoogleReviewCard } from "@/components/ui/GoogleReviewCard";
+import { SocialCards } from "@/components/ui/SocialCards";
 
 export async function Footer() {
   const contact = await getContactInfo();
@@ -7,6 +8,9 @@ export async function Footer() {
   return (
     <footer className="container-page mt-14 py-10 text-center">
       <GoogleReviewCard href={contact.googleProfileUrl} />
+      <div className="mt-4">
+        <SocialCards instagramUrl={contact.instagramUrl} facebookUrl={contact.facebookUrl} />
+      </div>
       <div className="mt-12 border-t border-black/8 pt-10">
         <p className="font-display text-lg font-semibold text-ink">{contact.companyName}</p>
         <p className="mt-2 text-xs text-inkMuted">{contact.address}</p>
