@@ -65,6 +65,8 @@ export default async function RootLayout({
       addressCountry: "TR",
     },
     url: siteUrl,
+    hasMap: contact.googleProfileUrl,
+    sameAs: [contact.googleProfileUrl],
   };
 
   return (

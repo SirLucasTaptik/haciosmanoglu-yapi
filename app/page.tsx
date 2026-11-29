@@ -3,7 +3,7 @@ import { SkylineBars } from "@/components/ui/SkylineBars";
 import { Button } from "@/components/ui/Button";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { Footer } from "@/components/layout/Footer";
-import { ShieldCheck, Clock3, Eye, Users, MapPin } from "lucide-react";
+import { ShieldCheck, Clock3, Eye, Users, MapPin, Navigation, Star } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
 import { getHomepageHero, getContactInfo } from "@/lib/sanity/content";
 
@@ -38,10 +38,7 @@ export default async function HomePage() {
           style={{ filter: "grayscale(35%) brightness(0.5)" }}
         >
           {/* Aerial night city footage — free for commercial use (Mixkit Stock Video Free License) */}
-          <source
-            src="https://assets.mixkit.co/videos/49845/49845-720.mp4"
-            type="video/mp4"
-          />
+          <source src="https://assets.mixkit.co/videos/49845/49845-720.mp4" type="video/mp4" />
         </video>
         <div
           className="absolute inset-0"
@@ -60,9 +57,7 @@ export default async function HomePage() {
               className="rounded-full object-cover"
             />
           </span>
-          <h1 className="font-display text-display-lg leading-[1.05] tracking-tight text-porcelain">
-            {hero.headline}
-          </h1>
+          <h1 className="font-display text-display-lg leading-[1.05] tracking-tight text-porcelain">{hero.headline}</h1>
           <p className="mt-6 max-w-md text-lg text-porcelain/80">{hero.subheadline}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href="/iletisim">{hero.primaryCtaLabel}</Button>
@@ -150,9 +145,34 @@ export default async function HomePage() {
               style={{ border: 0 }}
               loading="lazy"
             />
-            <div className="flex items-start gap-3 p-6">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
-              <p className="text-sm text-inkMuted">{contact.address}</p>
+            <div className="flex flex-col gap-5 p-6">
+              <div>
+                <p className="font-semibold text-ink">HACIOSMANOĞLU YAPI</p>
+                <div className="mt-2 flex items-start gap-3">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
+                  <p className="text-sm text-inkMuted">{contact.address}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={contact.googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-obsidian transition-transform hover:bg-gold-light active:scale-95"
+                >
+                  <Navigation size={15} />
+                  Yol Tarifi Al
+                </a>
+                <a
+                  href={contact.googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-gold hover:text-gold"
+                >
+                  <Star size={15} />
+                  Google&apos;da Görüntüle
+                </a>
+              </div>
             </div>
           </div>
         </div>

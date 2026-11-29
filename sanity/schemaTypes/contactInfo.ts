@@ -36,6 +36,13 @@ export const contactInfo = defineType({
       initialValue: "İncirli Cd. 11, 34145 Bakırköy / İstanbul",
     }),
     defineField({
+      name: "googleProfileUrl",
+      title: "Google İşletme Profili Linki",
+      description: "Google Haritalar'daki işletme sayfasının paylaşım linki. 'Yol Tarifi Al' ve 'Google'da Görüntüle' butonları bu linki açar.",
+      type: "url",
+      initialValue: "https://share.google/buOqU8jojIx5H6NN9",
+    }),
+    defineField({
       name: "mapCoordinates",
       title: "Harita Koordinatları",
       type: "geopoint",
