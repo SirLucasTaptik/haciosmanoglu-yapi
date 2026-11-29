@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Phone, MessageCircle, Mail } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
-import { ContactForm } from "@/components/forms/ContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { getContactInfo } from "@/lib/sanity/content";
+import { CONTACT_MAILTO } from "@/lib/data/contactEmail";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -38,14 +38,27 @@ export default async function ContactPage() {
             <MessageCircle size={17} className="text-gold" />
             <span className="text-[11px] text-inkMuted">WhatsApp</span>
           </a>
-          <a href={`mailto:${contact.email}`} className="flex flex-col items-center gap-1.5 rounded-2xl bg-canvasAlt py-4">
+          <a href={CONTACT_MAILTO} className="flex flex-col items-center gap-1.5 rounded-2xl bg-canvasAlt py-4">
             <Mail size={17} className="text-gold" />
             <span className="text-[11px] text-inkMuted">E-posta</span>
           </a>
         </div>
 
-        <div className="mt-10">
-          <ContactForm />
+        <div className="mt-10 max-w-md rounded-3xl bg-canvasAlt p-6 md:p-8">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+            Ücretsiz keşif için yazın.
+          </h2>
+          <p className="mt-2 text-sm text-inkMuted">
+            Butona dokunun, e-posta uygulamanız ekibimizin adresleri dolu olarak açılsın.
+            Adınızı, telefonunuzu ve talebinizi yazıp göndermeniz yeterli.
+          </p>
+          <a
+            href={CONTACT_MAILTO}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold tracking-wide text-obsidian transition-transform hover:bg-gold-light active:scale-95"
+          >
+            <Mail size={16} />
+            E-posta Gönder
+          </a>
         </div>
 
         <Footer />
