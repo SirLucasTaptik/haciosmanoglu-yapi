@@ -5,6 +5,7 @@ import {
   contactInfoQuery,
   projectsByStatusQuery,
   projectBySlugQuery,
+  testimonialsQuery,
 } from "@/lib/sanity/queries";
 import { mapProjectToCard } from "@/lib/sanity/mappers";
 import { urlForImage } from "@/lib/sanity/image";
@@ -95,4 +96,20 @@ export async function getProjectBySlug(slug: string): Promise<ProjectCardData | 
   const doc = await sanityClient.fetch(projectBySlugQuery, { slug }).catch(() => null);
   if (!doc) return null;
   return mapProjectToCard(doc);
+}
+
+export interface TestimonialData {
+  _id: string;
+  name: string;
+  text: string;
+  rating: number;
+  project?: string;
+  source?: "google" | "other";
+}
+
+/** Real customer reviews entered in Studio. Empty → the homepage hides the section (no placeholder reviews). */
+export async function getTestimonials(): Promise<TestimonialData[]> {
+  if (!sanityClient) return [];
+  const docs = await sanityClient.fetch(testimonialsQuery).catch(() => []);
+  return docs ?? [];
 }

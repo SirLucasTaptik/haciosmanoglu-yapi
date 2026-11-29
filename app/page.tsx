@@ -4,14 +4,16 @@ import { Button } from "@/components/ui/Button";
 import { FadeInSection } from "@/components/ui/FadeInSection";
 import { LocationCard } from "@/components/ui/LocationCard";
 import { Footer } from "@/components/layout/Footer";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ShieldCheck, Clock3, Eye, Users } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
-import { getHomepageHero, getContactInfo } from "@/lib/sanity/content";
+import { getHomepageHero, getContactInfo, getTestimonials } from "@/lib/sanity/content";
 
 const WHY_US_ICONS = [ShieldCheck, Clock3, Eye, Users] as const;
 
 export default async function HomePage() {
-  const [hero, contact] = await Promise.all([getHomepageHero(), getContactInfo()]);
+  const [hero, contact, testimonials] = await Promise.all([getHomepageHero(), getContactInfo(), getTestimonials()]);
 
   return (
     <div>
@@ -131,8 +133,20 @@ export default async function HomePage() {
         </div>
       </FadeInSection>
 
+      {/* Testimonials — only real reviews from Studio; hidden while there are none */}
+      {testimonials.length > 0 && (
+        <FadeInSection className="bg-canvasAlt py-24">
+          <TestimonialsSection testimonials={testimonials} googleProfileUrl={contact.googleProfileUrl} />
+        </FadeInSection>
+      )}
+
+      {/* FAQ */}
+      <FadeInSection className={testimonials.length > 0 ? "bg-canvas py-24" : "bg-canvasAlt py-24"}>
+        <FaqSection />
+      </FadeInSection>
+
       {/* Map */}
-      <FadeInSection className="bg-canvasAlt py-24">
+      <FadeInSection className={testimonials.length > 0 ? "bg-canvasAlt py-24" : "bg-canvas py-24"}>
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-gold">Konum</p>

@@ -25,3 +25,47 @@ export const PROCESS_STEPS = [
   { step: "05", title: "İnşaat", description: "Düzenli ilerleme paylaşımı ile yapım." },
   { step: "06", title: "Teslim", description: "Anahtar teslimi ve garanti belgeleri." },
 ] as const;
+
+// Ana sayfadaki "Sık Sorulan Sorular" bölümü ve FAQPage yapılandırılmış verisi.
+export const FAQ_ITEMS = [
+  {
+    question: "Binamın riskli olup olmadığını nasıl öğrenirim?",
+    answer:
+      "Riskli yapı tespiti, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı tarafından lisanslandırılmış kuruluşlar tarafından yapılır. Malik başvurusuyla binadan beton (karot) numuneleri alınır, rapor hazırlanır ve onay için ilgili müdürlüğe sunulur. Ücretsiz keşifte binanızı değerlendirip bu süreci sizin adınıza başlatabiliriz.",
+  },
+  {
+    question: "Kat malikleri arasında oy birliği gerekli mi?",
+    answer:
+      "Hayır. 6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun'a göre, riskli yapı kararından sonra uygulama kararı için maliklerin hisseleri oranında en az üçte iki çoğunluğu yeterlidir. Karara katılmayan maliklerin hisseleri, kanunda öngörülen usulle diğer maliklere satılabilir.",
+  },
+  {
+    question: "Kira yardımı alabilir miyim?",
+    answer:
+      "Riskli yapıdan tahliye edilen malikler ve kiracılar, şartları sağlamaları hâlinde Bakanlık tarafından sağlanan kira yardımından yararlanabilir. Tutar ve süreler dönemsel olarak belirlendiği için güncel koşulları başvuru aşamasında sizinle birlikte kontrol ediyoruz.",
+  },
+  {
+    question: "Kat karşılığı ile nakit anlaşma arasındaki fark nedir?",
+    answer:
+      "Kat karşılığı modelde inşaat masraflarını firmamız üstlenir; malikler yeni binadan önceden belirlenen oranda bağımsız bölüm alır. Nakit modelde ise inşaat bedeli malikler tarafından karşılanır. Binanızın imar durumuna ve beklentilerinize göre size uygun modeli keşif sonrasında birlikte belirliyoruz.",
+  },
+  {
+    question: "Vergi ve harç muafiyeti var mı?",
+    answer:
+      "Evet. 6306 sayılı Kanun kapsamında yapılan işlemlerde tapu harcı, noter harcı ve damga vergisi gibi bazı vergi ve harçlardan muafiyet uygulanır. Hangi işlemlerin kapsamda olduğunu sürecin başında ayrıntılı olarak anlatıyoruz.",
+  },
+  {
+    question: "Süreç ne kadar sürer?",
+    answer:
+      "Toplam süre; binanın büyüklüğüne, maliklerin anlaşma süresine, ruhsat ve yıkım işlemlerine göre değişir. Keşif ve ön görüşmelerin ardından net bir iş takvimi hazırlıyor ve teslim tarihini sözleşmeyle güvence altına alıyoruz.",
+  },
+  {
+    question: "İnşaat süresince nasıl bilgilendirileceğim?",
+    answer:
+      "Her aşamada ilerleme yüzdesini ve şantiye fotoğraflarını düzenli olarak paylaşıyoruz. Projenizin güncel durumunu sitemizdeki Projeler sayfasından da takip edebilirsiniz.",
+  },
+  {
+    question: "Ücretsiz keşif için ne yapmalıyım?",
+    answer:
+      "Telefon, WhatsApp veya e-posta ile bize ulaşmanız yeterli. Ekibimiz binanızı yerinde inceler ve ön değerlendirmeyi hiçbir ücret talep etmeden yapar.",
+  },
+] as const;

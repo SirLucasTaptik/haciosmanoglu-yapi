@@ -29,7 +29,7 @@ export function GoogleReviewCard({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group mx-auto block max-w-3xl rounded-3xl bg-white p-6 text-left shadow-[0_8px_30px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-shadow hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)] md:p-8"
+      className="group mx-auto block max-w-5xl rounded-3xl bg-white p-6 text-left shadow-[0_8px_30px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-shadow hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)] md:p-8"
     >
       <div className="flex flex-col gap-6 md:flex-row md:items-center">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-canvasAlt">

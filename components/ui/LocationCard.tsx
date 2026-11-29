@@ -1,4 +1,4 @@
-import { MapPin, Navigation, Star } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 
 interface LocationCardProps {
   address: string;
@@ -6,7 +6,7 @@ interface LocationCardProps {
   className?: string;
 }
 
-/** Map + business name/address + "Yol Tarifi Al" / "Google'da Görüntüle". Used on the homepage and /iletisim. */
+/** Map + business name/address + "Yol Tarifi Al". Used on the homepage and /iletisim. */
 export function LocationCard({ address, googleProfileUrl, className = "" }: LocationCardProps) {
   return (
     <div className={`overflow-hidden rounded-3xl bg-white shadow-sm md:grid md:grid-cols-2 ${className}`}>
@@ -34,15 +34,6 @@ export function LocationCard({ address, googleProfileUrl, className = "" }: Loca
           >
             <Navigation size={15} />
             Yol Tarifi Al
-          </a>
-          <a
-            href={googleProfileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-gold hover:text-gold"
-          >
-            <Star size={15} />
-            Google&apos;da Görüntüle
           </a>
         </div>
       </div>

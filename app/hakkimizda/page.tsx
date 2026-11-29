@@ -57,9 +57,8 @@ export default async function AboutPage() {
             </div>
           ))}
         </div>
-
-        <Footer />
       </div>
+      <Footer />
     </div>
   );
 }
