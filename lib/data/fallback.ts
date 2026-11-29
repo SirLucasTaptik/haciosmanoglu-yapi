@@ -13,8 +13,12 @@ export const DEFAULT_HERO = {
 };
 
 export const DEFAULT_ABOUT = {
-  history:
-    "Hacıosmanoğlu Yapı, Bakırköy'de başladığı yolculuğuna bugün İstanbul genelinde kentsel dönüşüm projeleriyle devam ediyor. Kurulduğu günden bu yana amacımız, riskli yapılarını güvenli ve değerli konutlara dönüştürmek isteyen aileler için süreci olabildiğince şeffaf ve öngörülebilir kılmak oldu.",
+  // Paragraflar boş satırla (\n\n) ayrılır.
+  history: [
+    "Hacıosmanoğlu Yapı, 1984 yılında kurucumuz İrfan Cem Hacıosmanoğlu tarafından Bakırköy'de kuruldu. Etik değerlerden ve dürüstlükten hiçbir zaman ödün vermeyen anlayışıyla attığı temeller, firmamızın bugün hâlâ üzerinde yükseldiği en sağlam zemindir.",
+    "Bu köklü mirası ikinci nesilde devralan Ömer Faruk Hacıosmanoğlu, yenilikçi ve vizyoner atılımlarıyla firmayı daha da ileriye taşıdı. Modern mühendislik çözümleri, şeffaf süreç yönetimi ve kentsel dönüşümdeki güncel uygulamalarla Hacıosmanoğlu Yapı, bugün İstanbul genelinde projelerine devam ediyor.",
+    "40 yılı aşkın tecrübemizle amacımız hiç değişmedi: riskli yapılarını güvenli ve değerli konutlara dönüştürmek isteyen ailelere, süreci baştan sona şeffaf ve öngörülebilir kılan güvenilir bir yol arkadaşı olmak.",
+  ].join("\n\n"),
   mission:
     "Her projede güvenli yapı, adil sözleşme ve zamanında teslim ilkelerinden ödün vermeden, ailelerin evlerine güvenle dönmesini sağlamak.",
   vision: "Bakırköy ve çevresinde kentsel dönüşümün en güvenilir ve tercih edilen ismi olmak.",

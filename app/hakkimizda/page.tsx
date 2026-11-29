@@ -26,7 +26,13 @@ export default async function AboutPage() {
             {historyIsRichText ? (
               <RichText value={about.history as never} />
             ) : (
-              <p className="text-base leading-relaxed text-inkMuted">{about.history as string}</p>
+              <div className="space-y-4">
+                {(about.history as string).split("\n\n").map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-inkMuted">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             )}
           </div>
         </div>
