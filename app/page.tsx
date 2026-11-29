@@ -2,8 +2,9 @@ import Image from "next/image";
 import { SkylineBars } from "@/components/ui/SkylineBars";
 import { Button } from "@/components/ui/Button";
 import { FadeInSection } from "@/components/ui/FadeInSection";
+import { LocationCard } from "@/components/ui/LocationCard";
 import { Footer } from "@/components/layout/Footer";
-import { ShieldCheck, Clock3, Eye, Users, MapPin, Navigation, Star } from "lucide-react";
+import { ShieldCheck, Clock3, Eye, Users } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
 import { getHomepageHero, getContactInfo } from "@/lib/sanity/content";
 
@@ -137,44 +138,11 @@ export default async function HomePage() {
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-gold">Konum</p>
             <h2 className="font-display text-display-md text-ink">Bizi ziyaret edin.</h2>
           </div>
-          <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl bg-white shadow-sm md:grid md:grid-cols-2">
-            <iframe
-              title="Hacıosmanoğlu Yapı Konum"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
-              className="h-56 w-full md:h-full"
-              style={{ border: 0 }}
-              loading="lazy"
-            />
-            <div className="flex flex-col gap-5 p-6">
-              <div>
-                <p className="font-semibold text-ink">HACIOSMANOĞLU YAPI</p>
-                <div className="mt-2 flex items-start gap-3">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
-                  <p className="text-sm text-inkMuted">{contact.address}</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={contact.googleProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-obsidian transition-transform hover:bg-gold-light active:scale-95"
-                >
-                  <Navigation size={15} />
-                  Yol Tarifi Al
-                </a>
-                <a
-                  href={contact.googleProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-gold hover:text-gold"
-                >
-                  <Star size={15} />
-                  Google&apos;da Görüntüle
-                </a>
-              </div>
-            </div>
-          </div>
+          <LocationCard
+            address={contact.address}
+            googleProfileUrl={contact.googleProfileUrl}
+            className="mx-auto mt-12 max-w-5xl"
+          />
         </div>
       </FadeInSection>
 

@@ -38,9 +38,22 @@ export const contactInfo = defineType({
     defineField({
       name: "googleProfileUrl",
       title: "Google İşletme Profili Linki",
-      description: "Google Haritalar'daki işletme sayfasının paylaşım linki. 'Yol Tarifi Al' ve 'Google'da Görüntüle' butonları bu linki açar.",
+      description:
+        "Google Haritalar'daki işletme sayfasının paylaşım linki. 'Yol Tarifi Al' ve 'Google'da Görüntüle' butonları bu linki açar.",
       type: "url",
       initialValue: "https://share.google/buOqU8jojIx5H6NN9",
+    }),
+    defineField({
+      name: "instagramUrl",
+      title: "Instagram Linki",
+      type: "url",
+      initialValue: "https://www.instagram.com/haciosmanogluyapi/",
+    }),
+    defineField({
+      name: "facebookUrl",
+      title: "Facebook Linki",
+      type: "url",
+      initialValue: "https://www.facebook.com/haciosmanogluyapi/",
     }),
     defineField({
       name: "mapCoordinates",
