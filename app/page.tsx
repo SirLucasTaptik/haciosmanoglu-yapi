@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SkylineBars } from "@/components/ui/SkylineBars";
 import { Button } from "@/components/ui/Button";
@@ -11,6 +12,10 @@ import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
 import { getHomepageHero, getContactInfo, getTestimonials } from "@/lib/sanity/content";
 
 const WHY_US_ICONS = [ShieldCheck, Clock3, Eye, Users] as const;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const [hero, contact, testimonials] = await Promise.all([getHomepageHero(), getContactInfo(), getTestimonials()]);
