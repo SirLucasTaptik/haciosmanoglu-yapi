@@ -6,6 +6,7 @@ import {
   projectsByStatusQuery,
   projectBySlugQuery,
   testimonialsQuery,
+  projectsMapQuery,
 } from "@/lib/sanity/queries";
 import { mapProjectToCard } from "@/lib/sanity/mappers";
 import { urlForImage } from "@/lib/sanity/image";
@@ -112,4 +113,15 @@ export async function getTestimonials(): Promise<TestimonialData[]> {
   if (!sanityClient) return [];
   const docs = await sanityClient.fetch(testimonialsQuery).catch(() => []);
   return docs ?? [];
+}
+
+/**
+ * Embed URL for the "all projects" Google My Maps map set in Studio (Site Ayarları), or null.
+ * Accepts a My Maps viewer/edit link or a pasted <iframe> snippet — anything containing `mid=`.
+ */
+export async function getProjectsMapEmbedUrl(): Promise<string | null> {
+  if (!sanityClient) return null;
+  const url: string | null = await sanityClient.fetch(projectsMapQuery).catch(() => null);
+  const mid = url?.match(/[?&]mid=([\w-]+)/)?.[1];
+  return mid ? `https://www.google.com/maps/d/embed?mid=${mid}` : null;
 }

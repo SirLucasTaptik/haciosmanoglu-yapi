@@ -7,6 +7,13 @@ export const siteSettings = defineType({
   fields: [
     defineField({ name: "title", title: "Site Başlığı", type: "string" }),
     defineField({ name: "logo", title: "Logo", type: "image" }),
+    defineField({
+      name: "projectsMapUrl",
+      title: "Projeler Haritası (Google My Maps linki)",
+      description:
+        "Tüm projeleri tek haritada göstermek için google.com/mymaps'te harita oluşturup herkese açık paylaşım linkini buraya yapıştırın. Boş bırakılırsa Projeler sayfasında harita gösterilmez.",
+      type: "url",
+    }),
     defineField({ name: "defaultSeo", title: "Varsayılan SEO", type: "seo" }),
     defineField({
       name: "socialLinks",

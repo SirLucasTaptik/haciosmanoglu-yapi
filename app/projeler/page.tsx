@@ -5,7 +5,7 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
-import { getProjectsByStatus } from "@/lib/sanity/content";
+import { getProjectsByStatus, getProjectsMapEmbedUrl } from "@/lib/sanity/content";
 
 export const metadata: Metadata = {
   title: "Projeler",
@@ -21,7 +21,7 @@ const FILTERS = [
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status: statusParam } = await searchParams;
   const status = statusParam === "completed" ? "completed" : "ongoing";
-  const projects = await getProjectsByStatus(status);
+  const [projects, projectsMapUrl] = await Promise.all([getProjectsByStatus(status), getProjectsMapEmbedUrl()]);
 
   return (
     <div className="bg-canvas">
@@ -63,6 +63,20 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             </Link>
             ) eklendikçe burada görünecek.
           </p>
+        )}
+
+        {projectsMapUrl && (
+          <div className="mt-16">
+            <SectionEyebrow>Harita</SectionEyebrow>
+            <h2 className="font-display text-display-md text-ink">Projelerimiz haritada.</h2>
+            <iframe
+              title="Hacıosmanoğlu Yapı projeler haritası"
+              src={projectsMapUrl}
+              className="mt-8 h-[420px] w-full rounded-3xl bg-white shadow-sm md:h-[520px]"
+              style={{ border: 0 }}
+              loading="lazy"
+            />
+          </div>
         )}
       </div>
       <Footer />

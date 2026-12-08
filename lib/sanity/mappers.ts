@@ -13,6 +13,8 @@ interface RawProject {
   slug: string;
   status: ProjectStatus;
   district: string;
+  address?: string;
+  mapsUrl?: string;
   progressPercentage?: number;
   description?: PortableTextBlock[];
   heroImage?: RawImage;
@@ -38,6 +40,8 @@ export function mapProjectToCard(raw: RawProject): ProjectCardData {
     slug: raw.slug,
     status: raw.status,
     district: raw.district,
+    address: raw.address,
+    mapsUrl: raw.mapsUrl,
     progressPercentage: raw.progressPercentage ?? (raw.status === "completed" ? 100 : 0),
     heroImageUrl: imageUrl(raw.heroImage),
     galleryUrls: (raw.gallery ?? []).map((img) => imageUrl(img, 1200, 900)),

@@ -6,7 +6,9 @@ import { ProjectGallery } from "@/components/ui/ProjectGallery";
 import { RichText } from "@/components/ui/RichText";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Footer } from "@/components/layout/Footer";
+import { LocationCard } from "@/components/ui/LocationCard";
 import { sanityClient } from "@/lib/sanity/client";
 import { allProjectSlugsQuery } from "@/lib/sanity/queries";
 import { getProjectBySlug } from "@/lib/sanity/content";
@@ -35,6 +37,9 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
+
+  // Without an exact address, the map centres on the district.
+  const projectAddress = project.address || `${project.district}, İstanbul`;
 
   return (
     <div className="bg-canvas">
@@ -77,6 +82,20 @@ export default async function ProjectDetailPage({ params }: Props) {
         <Button href="/iletisim" className="mt-8">
           Bu Proje İçin Bilgi Al
         </Button>
+
+        <div className="mt-16">
+          <SectionEyebrow>Konum</SectionEyebrow>
+          <h2 className="font-display text-display-md text-ink">Proje nerede?</h2>
+          <LocationCard
+            name={project.title}
+            address={projectAddress}
+            directionsUrl={
+              project.mapsUrl ??
+              `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(projectAddress)}`
+            }
+            className="mt-8 max-w-5xl"
+          />
+        </div>
       </div>
       <Footer />
     </div>
