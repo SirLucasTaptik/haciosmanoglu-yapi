@@ -47,7 +47,7 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
           >
             <Image
               src={slide.imageUrl}
-              alt=""
+              alt={slide.title ?? "Hacıosmanoğlu Yapı"}
               fill
               priority={i === 0}
               sizes="100vw"
