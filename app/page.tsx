@@ -8,9 +8,11 @@ import { LocationCard } from "@/components/ui/LocationCard";
 import { Footer } from "@/components/layout/Footer";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { HeroSlideshow, type HeroSlide } from "@/components/sections/HeroSlideshow";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { ShieldCheck, Clock3, Eye, Users, ShieldQuestion, ArrowRight } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
-import { getHomepageHero, getContactInfo, getTestimonials } from "@/lib/sanity/content";
+import { getHomepageHero, getContactInfo, getTestimonials, getProjectsByStatus } from "@/lib/sanity/content";
 
 const WHY_US_ICONS = [ShieldCheck, Clock3, Eye, Users] as const;
 
@@ -19,41 +21,31 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [hero, contact, testimonials] = await Promise.all([getHomepageHero(), getContactInfo(), getTestimonials()]);
+  const [hero, contact, testimonials, ongoing, completed] = await Promise.all([
+    getHomepageHero(),
+    getContactInfo(),
+    getTestimonials(),
+    getProjectsByStatus("ongoing"),
+    getProjectsByStatus("completed"),
+  ]);
+  const projects = [...ongoing, ...completed];
+
+  // A hero image uploaded in Studio (if any) leads; then the project photos.
+  const heroSlides: HeroSlide[] = [
+    ...(hero.backgroundImageUrl ? [{ imageUrl: hero.backgroundImageUrl }] : []),
+    ...projects.map((p) => ({ imageUrl: p.heroImageUrl, title: p.title, href: `/projeler/${p.slug}` })),
+  ];
 
   return (
     <div>
-      {/* Hero — full-bleed image, huge centered sans headline, generous negative space */}
-      <section className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden px-6 pb-16 pt-32 text-center md:min-h-[85vh]">
-        {/* Static fallback layer — shows whenever the video is hidden (prefers-reduced-motion) or hasn't loaded yet */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${hero.backgroundImageUrl})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            filter: "grayscale(35%) brightness(0.5)",
-          }}
-        />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          poster={hero.backgroundImageUrl}
-          className="hero-video absolute inset-0 h-full w-full object-cover"
-          style={{ filter: "grayscale(35%) brightness(0.5)" }}
-        >
-          {/* Aerial night city footage — free for commercial use (Mixkit Stock Video Free License) */}
-          <source src="https://assets.mixkit.co/videos/49845/49845-720.mp4" type="video/mp4" />
-        </video>
+      {/* Hero — the company's own project photos as a video-like slideshow, huge centered headline */}
+      <section className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden px-6 pb-28 pt-32 text-center md:min-h-[88vh]">
+        <HeroSlideshow slides={heroSlides} />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.35) 60%, rgba(10,10,10,0.75) 100%)",
+              "linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.35) 35%, rgba(10,10,10,0.45) 65%, rgba(10,10,10,0.85) 100%)",
           }}
         />
         <div className="relative z-10 flex max-w-3xl flex-col items-center fade-up">
@@ -116,6 +108,13 @@ export default async function HomePage() {
           </Link>
         </div>
       </FadeInSection>
+
+      {/* Featured projects — swipeable showcase of the company's own buildings */}
+      {projects.length > 0 && (
+        <FadeInSection className="bg-canvas pb-24">
+          <FeaturedProjects projects={projects} />
+        </FadeInSection>
+      )}
 
       {/* Why us — alternating light-grey section, Apple's classic rhythm */}
       <FadeInSection className="bg-canvasAlt py-24">
