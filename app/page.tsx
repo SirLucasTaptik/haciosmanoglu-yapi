@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { SkylineBars } from "@/components/ui/SkylineBars";
 import { Button } from "@/components/ui/Button";
 import { FadeInSection } from "@/components/ui/FadeInSection";
@@ -7,7 +8,7 @@ import { LocationCard } from "@/components/ui/LocationCard";
 import { Footer } from "@/components/layout/Footer";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { ShieldCheck, Clock3, Eye, Users } from "lucide-react";
+import { ShieldCheck, Clock3, Eye, Users, ShieldQuestion, ArrowRight } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
 import { getHomepageHero, getContactInfo, getTestimonials } from "@/lib/sanity/content";
 
@@ -90,6 +91,29 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+
+          {/* Risk quiz teaser */}
+          <Link
+            href="/binam-riskli-mi"
+            className="group mx-auto mt-20 flex max-w-5xl flex-col gap-6 rounded-3xl bg-obsidian p-8 text-left md:flex-row md:items-center md:p-10"
+          >
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold/15">
+              <ShieldQuestion size={28} className="text-gold" />
+            </span>
+            <span className="flex-1">
+              <span className="block font-display text-2xl font-bold tracking-tight text-porcelain md:text-3xl">
+                Binam riskli mi? 1 dakikada öğrenin.
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-porcelain/70">
+                9 kısa soruyu yanıtlayın, binanız hakkında ücretsiz ön değerlendirme alın. Sonucu tek dokunuşla bize
+                gönderin, keşfi biz planlayalım.
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-obsidian transition-transform group-hover:bg-gold-light group-active:scale-95">
+              Teste Başla
+              <ArrowRight size={16} />
+            </span>
+          </Link>
         </div>
       </FadeInSection>
 

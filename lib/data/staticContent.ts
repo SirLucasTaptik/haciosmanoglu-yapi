@@ -31,7 +31,7 @@ export const FAQ_ITEMS = [
   {
     question: "Binamın riskli olup olmadığını nasıl öğrenirim?",
     answer:
-      "Riskli yapı tespiti, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı tarafından lisanslandırılmış kuruluşlar tarafından yapılır. Malik başvurusuyla binadan beton (karot) numuneleri alınır, rapor hazırlanır ve onay için ilgili müdürlüğe sunulur. Ücretsiz keşifte binanızı değerlendirip bu süreci sizin adınıza başlatabiliriz.",
+      "Riskli yapı tespiti, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı tarafından lisanslandırılmış kuruluşlar tarafından yapılır. Malik başvurusuyla binadan beton (karot) numuneleri alınır, rapor hazırlanır ve onay için ilgili müdürlüğe sunulur. Ücretsiz keşifte binanızı değerlendirip bu süreci sizin adınıza başlatabiliriz. Ön fikir edinmek için sitemizdeki \"Binam riskli mi?\" testini de kullanabilirsiniz.",
   },
   {
     question: "Kat malikleri arasında oy birliği gerekli mi?",
