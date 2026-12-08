@@ -18,7 +18,7 @@ function paragraph(key: string, text: string): ProjectCardData["description"][nu
 export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-mine-apt",
-    title: "Mine Apt.",
+    title: "Yeni İncirli Yolu No:23 Mine Apt.",
     slug: "mine-apt",
     status: "completed",
     district: "Bakırköy",
@@ -37,7 +37,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   },
   {
     id: "static-defne-apt",
-    title: "Defne Apt.",
+    title: "İncirli Cad. No:16 Defne Apt.",
     slug: "defne-apt",
     status: "completed",
     district: "Bakırköy",
