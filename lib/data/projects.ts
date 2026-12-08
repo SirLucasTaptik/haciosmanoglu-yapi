@@ -60,6 +60,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
     status: "completed",
     district: "Bakırköy",
     address: "Kubilay Sk. No:4, Bakırköy / İstanbul",
+    mapsUrl: "https://maps.app.goo.gl/c7eNEVkAeVHzNMHH6",
     progressPercentage: 100,
     heroImageUrl: "/projects/kubilay-sk-defne-apt.jpg",
     galleryUrls: [],
