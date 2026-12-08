@@ -17,6 +17,23 @@ function paragraph(key: string, text: string): ProjectCardData["description"][nu
 
 export const STATIC_PROJECTS: ProjectCardData[] = [
   {
+    id: "static-zuhuratbaba-cad-kose",
+    title: "Zuhuratbaba Cad. Dört Yol Köşesi",
+    slug: "zuhuratbaba-cad-kose",
+    status: "ongoing",
+    district: "Bakırköy",
+    address: "Zuhuratbaba Cad., Bakırköy / İstanbul",
+    mapsUrl: "https://maps.app.goo.gl/mFdf22QRuzspoW7u8",
+    heroImageUrl: "/projects/zuhuratbaba-cad-kose.jpg",
+    galleryUrls: [],
+    description: [
+      paragraph(
+        "p1",
+        "Bakırköy Zuhuratbaba Caddesi üzerinde, dört yol köşesinde yükselen projemizin inşaatı devam ediyor.",
+      ),
+    ],
+  },
+  {
     id: "static-mine-apt",
     title: "Yeni İncirli Yolu No:23 Mine Apt.",
     slug: "mine-apt",

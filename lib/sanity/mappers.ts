@@ -44,7 +44,7 @@ export function mapProjectToCard(raw: RawProject): ProjectCardData {
     address: raw.address,
     mapsUrl: raw.mapsUrl,
     completionYear: raw.completionYear,
-    progressPercentage: raw.progressPercentage ?? (raw.status === "completed" ? 100 : 0),
+    progressPercentage: raw.progressPercentage ?? (raw.status === "completed" ? 100 : undefined),
     heroImageUrl: imageUrl(raw.heroImage),
     galleryUrls: (raw.gallery ?? []).map((img) => imageUrl(img, 1200, 900)),
     description: raw.description ?? [],

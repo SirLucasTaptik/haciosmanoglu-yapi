@@ -29,7 +29,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             {project.district}
             {project.status === "completed" && project.completionYear ? ` · ${project.completionYear}` : ""}
           </p>
-          {project.status === "ongoing" && (
+          {project.status === "ongoing" && project.progressPercentage !== undefined && (
             <>
               <ProgressBar value={project.progressPercentage} />
               <p className="mt-1 font-mono text-[11px] text-gold-dark">%{project.progressPercentage} tamamlandı</p>
