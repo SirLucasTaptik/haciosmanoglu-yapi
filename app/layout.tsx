@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Hacıosmanoğlu Yapı",
   },
   description:
-    "Bakırköy ve İstanbul genelinde güvenilir kentsel dönüşüm ve inşaat hizmetleri sunan Hacıosmanoğlu Yapı.",
+    "Hacıosmanoğlu Yapı (Haciosmanoglu Yapi): 1984'ten bu yana Bakırköy ve İstanbul genelinde güvenilir kentsel dönüşüm ve inşaat hizmetleri.",
   openGraph: {
     type: "website",
     locale: "tr_TR",
@@ -52,8 +52,18 @@ export default async function RootLayout({
 
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "GeneralContractor",
     name: contact.companyName,
+    alternateName: ["Hacıosmanoğlu Yapı", "Haciosmanoglu Yapi", "Hacıosmanoğlu İnşaat"],
+    description: "1984'ten bu yana Bakırköy ve İstanbul genelinde kentsel dönüşüm ve konut inşaatı yapan aile şirketi.",
+    foundingDate: "1984",
+    founder: { "@type": "Person", name: "İrfan Cem Hacıosmanoğlu" },
+    employee: [
+      { "@type": "Person", name: "İrfan Cem Hacıosmanoğlu", jobTitle: "Kurucu" },
+      { "@type": "Person", name: "Ömer Faruk Hacıosmanoğlu", jobTitle: "Yönetici" },
+    ],
+    logo: `${siteUrl}/logo.jpeg`,
+    areaServed: ["Bakırköy", "İstanbul"],
     image: `${siteUrl}/logo.jpeg`,
     telephone: contact.phone,
     email: contact.email,
