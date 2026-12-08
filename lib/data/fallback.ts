@@ -3,7 +3,8 @@ export const DEFAULT_HERO = {
   subheadline: "Riskli yapınızı, güvenli ve değerli bir yaşam alanına dönüştürüyoruz.",
   primaryCtaLabel: "Ücretsiz Keşif Talebi",
   secondaryCtaLabel: "Devam Eden Projeler",
-  backgroundImageUrl: "https://picsum.photos/seed/hy-hero/1600/2000",
+  // Empty → the homepage hero uses the project photos slideshow only.
+  backgroundImageUrl: "",
   stats: [
     { label: "Devam Eden Proje", value: "8" },
     { label: "Tamamlanan Proje", value: "24" },
