@@ -17,6 +17,25 @@ function paragraph(key: string, text: string): ProjectCardData["description"][nu
 
 export const STATIC_PROJECTS: ProjectCardData[] = [
   {
+    id: "static-mine-apt",
+    title: "Mine Apt.",
+    slug: "mine-apt",
+    status: "completed",
+    district: "Bakırköy",
+    address: "Zuhuratbaba Mah. Yeni İncirli Yolu No:23, Bakırköy / İstanbul",
+    mapsUrl: "https://maps.app.goo.gl/Bj8smFEWLK3kZSRu8",
+    completionYear: 2020,
+    progressPercentage: 100,
+    heroImageUrl: "/projects/mine-apt.jpg",
+    galleryUrls: [],
+    description: [
+      paragraph(
+        "p1",
+        "Bakırköy Zuhuratbaba Mahallesi, Yeni İncirli Yolu No:23'te yer alan Mine Apartmanı, 2020 yılında tamamlanarak hak sahiplerine teslim edildi.",
+      ),
+    ],
+  },
+  {
     id: "static-defne-apt",
     title: "Defne Apt.",
     slug: "defne-apt",

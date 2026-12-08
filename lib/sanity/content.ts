@@ -90,7 +90,9 @@ export async function getProjectsByStatus(status: ProjectStatus): Promise<Projec
   const docs = sanityClient ? await sanityClient.fetch(projectsByStatusQuery, { status }).catch(() => []) : [];
   const fromStudio: ProjectCardData[] = (docs ?? []).map(mapProjectToCard);
   const studioSlugs = new Set(fromStudio.map((p) => p.slug));
-  const fromCode = STATIC_PROJECTS.filter((p) => p.status === status && !studioSlugs.has(p.slug));
+  const fromCode = STATIC_PROJECTS.filter((p) => p.status === status && !studioSlugs.has(p.slug)).sort(
+    (a, b) => (b.completionYear ?? 0) - (a.completionYear ?? 0),
+  );
   return [...fromStudio, ...fromCode];
 }
 
