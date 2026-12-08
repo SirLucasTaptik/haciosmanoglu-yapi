@@ -183,7 +183,7 @@ export default async function HomePage() {
           </div>
           <LocationCard
             address={contact.address}
-            googleProfileUrl={contact.googleProfileUrl}
+            directionsUrl={contact.googleProfileUrl}
             className="mx-auto mt-12 max-w-5xl"
           />
         </div>

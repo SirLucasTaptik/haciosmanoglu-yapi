@@ -6,6 +6,8 @@ const projectFields = groq`
   "slug": slug.current,
   status,
   district,
+  address,
+  mapsUrl,
   progressPercentage,
   description,
   heroImage,
@@ -36,6 +38,7 @@ export const testimonialsQuery = groq`
 `;
 
 export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]`;
+export const projectsMapQuery = groq`*[_type == "siteSettings"][0].projectsMapUrl`;
 export const homepageHeroQuery = groq`*[_type == "homepageHero"][0]`;
 export const aboutContentQuery = groq`*[_type == "aboutContent"][0]`;
 export const contactInfoQuery = groq`*[_type == "contactInfo"][0]{..., "mapCoordinates": mapCoordinates}`;

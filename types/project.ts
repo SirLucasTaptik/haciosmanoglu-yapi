@@ -11,6 +11,8 @@ export interface Project {
   slug: string;
   status: ProjectStatus;
   district: string;
+  address?: string;
+  mapsUrl?: string;
   progressPercentage?: number;
   description?: PortableTextBlock[];
   heroImage: SanityImageWithAlt;
@@ -30,6 +32,8 @@ export interface ProjectCardData {
   slug: string;
   status: ProjectStatus;
   district: string;
+  address?: string;
+  mapsUrl?: string;
   progressPercentage: number;
   heroImageUrl: string;
   galleryUrls: string[];

@@ -48,6 +48,21 @@ export const project = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "address",
+      title: "Proje Adresi",
+      description: "Haritada gösterilecek açık adres. Örn. Kartaltepe Mah. Örnek Sok. No: 5, Bakırköy / İstanbul",
+      type: "string",
+      group: "content",
+    }),
+    defineField({
+      name: "mapsUrl",
+      title: "Google Haritalar Linki (isteğe bağlı)",
+      description:
+        "Google Haritalar'da konumu bulup 'Paylaş' ile kopyaladığınız link. Girilirse 'Yol Tarifi Al' butonu bu linki açar.",
+      type: "url",
+      group: "content",
+    }),
+    defineField({
       name: "progressPercentage",
       title: "İlerleme Yüzdesi",
       type: "number",
@@ -68,9 +83,7 @@ export const project = defineType({
       type: "image",
       group: "media",
       options: { hotspot: true },
-      fields: [
-        { name: "alt", title: "Alt metin", type: "string", validation: (Rule) => Rule.required() },
-      ],
+      fields: [{ name: "alt", title: "Alt metin", type: "string", validation: (Rule) => Rule.required() }],
       validation: (Rule) => Rule.required(),
     }),
     defineField({

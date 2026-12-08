@@ -86,7 +86,7 @@ export default async function ContactPage() {
           <div className="mt-16">
             <SectionEyebrow>Konum</SectionEyebrow>
             <h2 className="font-display text-display-md text-ink">Bizi ziyaret edin.</h2>
-            <LocationCard address={contact.address} googleProfileUrl={contact.googleProfileUrl} className="mt-8" />
+            <LocationCard address={contact.address} directionsUrl={contact.googleProfileUrl} className="mt-8" />
           </div>
         </div>
       </div>
