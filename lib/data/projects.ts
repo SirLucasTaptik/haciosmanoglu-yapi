@@ -96,6 +96,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
     status: "completed",
     district: "Bakırköy",
     address: "Yüce Tarla Cad., Bakırköy / İstanbul",
+    mapsUrl: "https://maps.app.goo.gl/9K7Y4WB2DpBbzLn58",
     progressPercentage: 100,
     heroImageUrl: "/projects/yuce-tarla-cad-makkas.jpg",
     galleryUrls: [],
