@@ -63,6 +63,14 @@ export const project = defineType({
       group: "content",
     }),
     defineField({
+      name: "completionYear",
+      title: "Teslim Yılı",
+      description: "Tamamlanan projelerde gösterilir. Örn. 2023",
+      type: "number",
+      group: "content",
+      validation: (Rule) => Rule.min(1984).max(2100).integer(),
+    }),
+    defineField({
       name: "progressPercentage",
       title: "İlerleme Yüzdesi",
       type: "number",

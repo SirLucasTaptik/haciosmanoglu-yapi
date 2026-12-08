@@ -25,13 +25,14 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
         </div>
         <div className="p-5">
           <p className="font-semibold text-ink">{project.title}</p>
-          <p className="mt-0.5 text-xs text-inkMuted">{project.district}</p>
+          <p className="mt-0.5 text-xs text-inkMuted">
+            {project.district}
+            {project.status === "completed" && project.completionYear ? ` · ${project.completionYear}` : ""}
+          </p>
           {project.status === "ongoing" && (
             <>
               <ProgressBar value={project.progressPercentage} />
-              <p className="mt-1 font-mono text-[11px] text-gold-dark">
-                %{project.progressPercentage} tamamlandı
-              </p>
+              <p className="mt-1 font-mono text-[11px] text-gold-dark">%{project.progressPercentage} tamamlandı</p>
             </>
           )}
         </div>

@@ -13,6 +13,7 @@ export interface Project {
   district: string;
   address?: string;
   mapsUrl?: string;
+  completionYear?: number;
   progressPercentage?: number;
   description?: PortableTextBlock[];
   heroImage: SanityImageWithAlt;
@@ -34,6 +35,7 @@ export interface ProjectCardData {
   district: string;
   address?: string;
   mapsUrl?: string;
+  completionYear?: number;
   progressPercentage: number;
   heroImageUrl: string;
   galleryUrls: string[];
