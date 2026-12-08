@@ -9,18 +9,15 @@ import { Button } from "@/components/ui/Button";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Footer } from "@/components/layout/Footer";
 import { LocationCard } from "@/components/ui/LocationCard";
-import { sanityClient } from "@/lib/sanity/client";
-import { allProjectSlugsQuery } from "@/lib/sanity/queries";
-import { getProjectBySlug } from "@/lib/sanity/content";
+import { getAllProjectSlugs, getProjectBySlug } from "@/lib/sanity/content";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  if (!sanityClient) return [];
-  const slugs: { slug: string }[] = await sanityClient.fetch(allProjectSlugsQuery).catch(() => []);
-  return slugs.map(({ slug }) => ({ slug }));
+  const slugs = await getAllProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -29,7 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   return {
     title: project.title,
+    description: `${project.title} — ${project.district} kentsel dönüşüm projesi${
+      project.status === "completed" ? " (tamamlandı)" : ""
+    }. Hacıosmanoğlu Yapı`,
     alternates: { canonical: `/projeler/${project.slug}` },
+    openGraph: { images: [project.heroImageUrl] },
   };
 }
 
@@ -62,6 +63,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <h1 className="mt-3 font-display text-display-lg text-ink">{project.title}</h1>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-inkMuted">
           <MapPin size={14} /> {project.district}
+          {project.status === "completed" && project.completionYear && <> · {project.completionYear} teslim</>}
         </p>
 
         <div className="mt-8">

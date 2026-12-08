@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { sanityClient } from "@/lib/sanity/client";
-import { allProjectSlugsQuery } from "@/lib/sanity/queries";
+import { getAllProjectSlugs } from "@/lib/sanity/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
 
@@ -13,10 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/binam-riskli-mi`, changeFrequency: "monthly", priority: 0.8 },
   ];
 
-  if (!sanityClient) return staticRoutes;
-
-  const slugs: { slug: string }[] = await sanityClient.fetch(allProjectSlugsQuery).catch(() => []);
-  const projectRoutes: MetadataRoute.Sitemap = slugs.map(({ slug }) => ({
+  const slugs = await getAllProjectSlugs();
+  const projectRoutes: MetadataRoute.Sitemap = slugs.map((slug) => ({
     url: `${siteUrl}/projeler/${slug}`,
     changeFrequency: "weekly",
     priority: 0.7,

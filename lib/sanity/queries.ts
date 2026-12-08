@@ -8,6 +8,7 @@ const projectFields = groq`
   district,
   address,
   mapsUrl,
+  completionYear,
   progressPercentage,
   description,
   heroImage,

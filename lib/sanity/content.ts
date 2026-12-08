@@ -5,12 +5,14 @@ import {
   contactInfoQuery,
   projectsByStatusQuery,
   projectBySlugQuery,
+  allProjectSlugsQuery,
   testimonialsQuery,
   projectsMapQuery,
 } from "@/lib/sanity/queries";
 import { mapProjectToCard } from "@/lib/sanity/mappers";
 import { urlForImage } from "@/lib/sanity/image";
 import { DEFAULT_HERO, DEFAULT_ABOUT, DEFAULT_CONTACT } from "@/lib/data/fallback";
+import { STATIC_PROJECTS } from "@/lib/data/projects";
 import type { ProjectCardData, ProjectStatus } from "@/types/project";
 import type { PortableTextBlock } from "sanity";
 
@@ -85,18 +87,23 @@ export async function getContactInfo() {
 }
 
 export async function getProjectsByStatus(status: ProjectStatus): Promise<ProjectCardData[]> {
-  if (!sanityClient) return [];
-
-  const docs = await sanityClient.fetch(projectsByStatusQuery, { status }).catch(() => []);
-  return (docs ?? []).map(mapProjectToCard);
+  const docs = sanityClient ? await sanityClient.fetch(projectsByStatusQuery, { status }).catch(() => []) : [];
+  const fromStudio: ProjectCardData[] = (docs ?? []).map(mapProjectToCard);
+  const studioSlugs = new Set(fromStudio.map((p) => p.slug));
+  const fromCode = STATIC_PROJECTS.filter((p) => p.status === status && !studioSlugs.has(p.slug));
+  return [...fromStudio, ...fromCode];
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectCardData | null> {
-  if (!sanityClient) return null;
+  const doc = sanityClient ? await sanityClient.fetch(projectBySlugQuery, { slug }).catch(() => null) : null;
+  if (doc) return mapProjectToCard(doc);
+  return STATIC_PROJECTS.find((p) => p.slug === slug) ?? null;
+}
 
-  const doc = await sanityClient.fetch(projectBySlugQuery, { slug }).catch(() => null);
-  if (!doc) return null;
-  return mapProjectToCard(doc);
+/** Every project slug (Studio + code), for static generation and the sitemap. */
+export async function getAllProjectSlugs(): Promise<string[]> {
+  const docs: { slug: string }[] = sanityClient ? await sanityClient.fetch(allProjectSlugsQuery).catch(() => []) : [];
+  return Array.from(new Set([...(docs ?? []).map((d) => d.slug), ...STATIC_PROJECTS.map((p) => p.slug)]));
 }
 
 export interface TestimonialData {
