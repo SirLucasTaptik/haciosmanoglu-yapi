@@ -27,6 +27,22 @@ const FOUNDERS = [
   },
 ];
 
+const MILESTONES = [
+  { year: "1984", title: "Kuruluş", text: "İrfan Cem Hacıosmanoğlu, Hacıosmanoğlu Yapı'yı kurdu." },
+  {
+    year: "2. Nesil",
+    title: "Yeni vizyon",
+    text: "Ömer Faruk Hacıosmanoğlu, yenilikçi atılımlarla firmayı ileri taşıdı.",
+  },
+  { year: "2020", title: "Mine Apt.", text: "Yeni İncirli Yolu No:23 Mine Apt. teslim edildi." },
+  {
+    year: "2023",
+    title: "Defne & Mine Apt.",
+    text: "İncirli Cad. Defne Apt. ve Zümrütbahçe Sk. Mine Apt. teslim edildi.",
+  },
+  { year: "Bugün", title: "Yeni projeler", text: "Zuhuratbaba Cad. Dört Yol Köşesi projesi devam ediyor." },
+];
+
 export default async function AboutPage() {
   const about = await getAboutContent();
   const historyIsRichText = Array.isArray(about.history);
@@ -74,6 +90,21 @@ export default async function AboutPage() {
             </figure>
           ))}
         </div>
+
+        <h2 className="mt-16 font-display text-display-md text-ink">1984&apos;ten bugüne.</h2>
+        <ol className="relative mt-8 grid grid-cols-1 gap-8 border-l border-gold/40 pl-6 md:grid-cols-5 md:gap-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
+          {MILESTONES.map((m) => (
+            <li key={m.year} className="relative">
+              <span
+                aria-hidden
+                className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-canvas md:-top-[37px] md:left-0"
+              />
+              <p className="font-mono text-sm tracking-wider text-gold">{m.year}</p>
+              <p className="mt-1 font-semibold text-ink">{m.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-inkMuted">{m.text}</p>
+            </li>
+          ))}
+        </ol>
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-3xl bg-canvasAlt p-8">
