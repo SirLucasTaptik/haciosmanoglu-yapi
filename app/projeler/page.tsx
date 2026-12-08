@@ -14,13 +14,14 @@ export const metadata: Metadata = {
 };
 
 const FILTERS = [
-  { id: "ongoing", label: "Devam Eden" },
   { id: "completed", label: "Tamamlanan" },
+  { id: "ongoing", label: "Devam Eden" },
 ] as const;
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status: statusParam } = await searchParams;
-  const status = statusParam === "completed" ? "completed" : "ongoing";
+  // Tamamlanan projeler varsayılan olarak açılır.
+  const status = statusParam === "ongoing" ? "ongoing" : "completed";
   const [projects, projectsMapUrl] = await Promise.all([getProjectsByStatus(status), getProjectsMapEmbedUrl()]);
 
   return (
