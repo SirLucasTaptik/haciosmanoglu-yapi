@@ -89,4 +89,21 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
       ),
     ],
   },
+  {
+    id: "static-yuce-tarla-cad-makkas",
+    title: "Yüce Tarla Cad. Makkas",
+    slug: "yuce-tarla-cad-makkas",
+    status: "completed",
+    district: "Bakırköy",
+    address: "Yüce Tarla Cad., Bakırköy / İstanbul",
+    progressPercentage: 100,
+    heroImageUrl: "/projects/yuce-tarla-cad-makkas.jpg",
+    galleryUrls: [],
+    description: [
+      paragraph(
+        "p1",
+        "Bakırköy Yüce Tarla Caddesi'nde yer alan bu bina, tamamlanarak hak sahiplerine teslim edildi.",
+      ),
+    ],
+  },
 ];
