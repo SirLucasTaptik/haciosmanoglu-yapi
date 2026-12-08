@@ -71,4 +71,22 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
       ),
     ],
   },
+  {
+    id: "static-zumrutbahce-sk-mine-apt",
+    title: "Zümrütbahçe Sk. No:11 Mine Apt.",
+    slug: "zumrutbahce-sk-mine-apt",
+    status: "completed",
+    district: "Bakırköy",
+    address: "Zuhuratbaba Mah. Zümrütbahçe Sk. No:11, Bakırköy / İstanbul",
+    completionYear: 2023,
+    progressPercentage: 100,
+    heroImageUrl: "/projects/zumrutbahce-sk-mine-apt.jpg",
+    galleryUrls: [],
+    description: [
+      paragraph(
+        "p1",
+        "Bakırköy Zuhuratbaba Mahallesi, Zümrütbahçe Sokak No:11'de yer alan Mine Apartmanı, 2023 yılında tamamlanarak hak sahiplerine teslim edildi.",
+      ),
+    ],
+  },
 ];
