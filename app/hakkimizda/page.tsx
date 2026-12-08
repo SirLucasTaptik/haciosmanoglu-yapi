@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { RichText } from "@/components/ui/RichText";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -10,6 +11,21 @@ export const metadata: Metadata = {
   description: "Hacıosmanoğlu Yapı'nın hikayesi, misyonu, vizyonu ve değerleri.",
   alternates: { canonical: "/hakkimizda" },
 };
+
+const FOUNDERS = [
+  {
+    name: "İrfan Cem Hacıosmanoğlu",
+    role: "Kurucu",
+    note: "1984'ten bu yana etik ve dürüstlükten ödün vermeyen anlayışıyla firmamızın temellerini attı.",
+    imageUrl: "/team/irfan-cem-haciosmanoglu.jpg",
+  },
+  {
+    name: "Ömer Faruk Hacıosmanoğlu",
+    role: "2. Nesil · Yönetici",
+    note: "Yenilikçi ve vizyoner atılımlarıyla bu köklü mirası bugüne ve geleceğe taşıyor.",
+    imageUrl: "/team/omer-faruk-haciosmanoglu.jpg",
+  },
+];
 
 export default async function AboutPage() {
   const about = await getAboutContent();
@@ -35,6 +51,28 @@ export default async function AboutPage() {
               </div>
             )}
           </div>
+        </div>
+
+        <h2 className="mt-16 font-display text-display-md text-ink">İki nesil, tek imza.</h2>
+        <div className="mt-8 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
+          {FOUNDERS.map((f) => (
+            <figure key={f.name} className="overflow-hidden rounded-3xl bg-canvasAlt">
+              <div className="relative aspect-[4/5] w-full">
+                <Image
+                  src={f.imageUrl}
+                  alt={f.name}
+                  fill
+                  sizes="(min-width: 640px) 450px, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="p-6 md:p-8">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">{f.role}</p>
+                <p className="mt-2 font-display text-2xl text-ink">{f.name}</p>
+                <p className="mt-2 text-sm leading-relaxed text-inkMuted">{f.note}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
