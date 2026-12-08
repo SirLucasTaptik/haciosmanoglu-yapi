@@ -53,4 +53,21 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
       ),
     ],
   },
+  {
+    id: "static-kubilay-sk-defne-apt",
+    title: "Kubilay Sk. No:4 Defne Apt.",
+    slug: "kubilay-sk-defne-apt",
+    status: "completed",
+    district: "Bakırköy",
+    address: "Kubilay Sk. No:4, Bakırköy / İstanbul",
+    progressPercentage: 100,
+    heroImageUrl: "/projects/kubilay-sk-defne-apt.jpg",
+    galleryUrls: [],
+    description: [
+      paragraph(
+        "p1",
+        "Bakırköy Kubilay Sokak No:4'te yer alan Defne Apartmanı, tamamlanarak hak sahiplerine teslim edildi.",
+      ),
+    ],
+  },
 ];
