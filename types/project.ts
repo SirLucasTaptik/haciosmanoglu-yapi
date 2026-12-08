@@ -36,7 +36,8 @@ export interface ProjectCardData {
   address?: string;
   mapsUrl?: string;
   completionYear?: number;
-  progressPercentage: number;
+  /** Undefined for an ongoing project whose progress is not known yet — the progress bar is then hidden. */
+  progressPercentage?: number;
   heroImageUrl: string;
   galleryUrls: string[];
   description: PortableTextBlock[];

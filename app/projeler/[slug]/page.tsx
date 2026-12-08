@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           <ProjectGallery images={[project.heroImageUrl, ...project.galleryUrls]} alt={project.title} />
         </div>
 
-        {project.status === "ongoing" && (
+        {project.status === "ongoing" && project.progressPercentage !== undefined && (
           <div className="mt-6 max-w-sm">
             <ProgressBar value={project.progressPercentage} />
             <p className="mt-1.5 font-mono text-xs text-gold-dark">%{project.progressPercentage} tamamlandı</p>
