@@ -87,7 +87,7 @@ export default async function HomePage() {
           {/* Risk quiz teaser */}
           <Link
             href="/binam-riskli-mi"
-            className="group mx-auto mt-20 flex max-w-5xl flex-col gap-6 rounded-3xl bg-obsidian p-8 text-left md:flex-row md:items-center md:p-10"
+            className="group mt-20 flex flex-col gap-6 rounded-3xl bg-obsidian p-8 text-left md:flex-row md:items-center md:p-10"
           >
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold/15">
               <ShieldQuestion size={28} className="text-gold" />

@@ -10,20 +10,20 @@ export function FeaturedProjects({ projects }: { projects: ProjectCardData[] }) 
 
   return (
     <div>
-      <div className="container-page flex items-end justify-between gap-6">
-        <div>
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-gold">Projelerimiz</p>
+      <div className="container-page">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-gold">Projelerimiz</p>
+        <div className="flex items-center justify-between gap-6">
           <h2 className="font-display text-display-md text-ink">İmzamızı taşıyan binalar.</h2>
+          <Link
+            href="/projeler"
+            className="hidden shrink-0 items-center gap-2 text-sm font-semibold text-gold hover:underline sm:inline-flex"
+          >
+            Tüm projeler <ArrowRight size={16} />
+          </Link>
         </div>
-        <Link
-          href="/projeler"
-          className="hidden shrink-0 items-center gap-2 text-sm font-semibold text-gold hover:underline sm:inline-flex"
-        >
-          Tüm projeler <ArrowRight size={16} />
-        </Link>
       </div>
 
-      <ScrollCarousel className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 sm:scroll-px-10 sm:px-10 lg:scroll-px-16 lg:px-16">
+      <ScrollCarousel className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 sm:scroll-px-10 sm:px-10 lg:scroll-px-[max(4rem,calc((100%-1440px)/2+4rem))] lg:px-[max(4rem,calc((100%-1440px)/2+4rem))]">
         {projects.map((project) => (
           <Link
             key={project.id}

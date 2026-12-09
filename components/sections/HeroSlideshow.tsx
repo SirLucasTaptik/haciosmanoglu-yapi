@@ -63,8 +63,8 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {slides.length > 1 && current && (
-        <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-6 sm:px-10 lg:px-16">
-          <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6">
+        <div className="absolute inset-x-0 bottom-0 z-10 pb-6">
+          <div className="container-page flex items-end justify-between gap-6">
             {current.title ? (
               current.href ? (
                 <Link
