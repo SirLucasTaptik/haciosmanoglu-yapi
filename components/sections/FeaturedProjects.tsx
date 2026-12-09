@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ProjectCardData } from "@/types/project";
+import { ScrollCarousel } from "@/components/ui/ScrollCarousel";
 
 /** Homepage showcase: large photo cards in a swipeable row (scroll-snap), newest/ongoing first. */
 export function FeaturedProjects({ projects }: { projects: ProjectCardData[] }) {
@@ -22,7 +23,7 @@ export function FeaturedProjects({ projects }: { projects: ProjectCardData[] }) 
         </Link>
       </div>
 
-      <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 sm:scroll-px-10 sm:px-10 lg:scroll-px-16 lg:px-16">
+      <ScrollCarousel className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 sm:scroll-px-10 sm:px-10 lg:scroll-px-16 lg:px-16">
         {projects.map((project) => (
           <Link
             key={project.id}
@@ -55,7 +56,7 @@ export function FeaturedProjects({ projects }: { projects: ProjectCardData[] }) 
             </div>
           </Link>
         ))}
-      </div>
+      </ScrollCarousel>
 
       <div className="container-page mt-6 sm:hidden">
         <Link href="/projeler" className="inline-flex items-center gap-2 text-sm font-semibold text-gold">
