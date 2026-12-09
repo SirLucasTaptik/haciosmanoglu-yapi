@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  verification: {
+    google: "Iizv1NycKTHiQ-0Ce3ywe25DKjWOv26ajU2dHNMm2vs",
+  },
 };
 
 export default async function RootLayout({
