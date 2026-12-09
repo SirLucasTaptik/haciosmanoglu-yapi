@@ -19,7 +19,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-zuhuratbaba-cad-kose",
     title: "Zuhuratbaba Cad. Dört Yol Köşesi",
-    slug: "zuhuratbaba-cad-kose",
+    slug: "bakirkoy-zuhuratbaba-cad-dort-yol-kosesi",
     status: "ongoing",
     district: "Bakırköy",
     address: "Zuhuratbaba Cad., Bakırköy / İstanbul",
@@ -36,7 +36,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-mine-apt",
     title: "Yeni İncirli Yolu No:23 Mine Apt.",
-    slug: "mine-apt",
+    slug: "bakirkoy-yeni-incirli-yolu-no-23-mine-apt",
     status: "completed",
     district: "Bakırköy",
     address: "Zuhuratbaba Mah. Yeni İncirli Yolu No:23, Bakırköy / İstanbul",
@@ -55,7 +55,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-defne-apt",
     title: "İncirli Cad. No:16 Defne Apt.",
-    slug: "defne-apt",
+    slug: "bakirkoy-incirli-cad-no-16-defne-apt",
     status: "completed",
     district: "Bakırköy",
     address: "İncirli Cd. No:16, Bakırköy / İstanbul",
@@ -73,7 +73,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-kubilay-sk-defne-apt",
     title: "Kubilay Sk. No:4 Defne Apt.",
-    slug: "kubilay-sk-defne-apt",
+    slug: "bakirkoy-kubilay-sk-no-4-defne-apt",
     status: "completed",
     district: "Bakırköy",
     address: "Kubilay Sk. No:4, Bakırköy / İstanbul",
@@ -91,7 +91,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-zumrutbahce-sk-mine-apt",
     title: "Zümrütbahçe Sk. No:11 Mine Apt.",
-    slug: "zumrutbahce-sk-mine-apt",
+    slug: "bakirkoy-zumrutbahce-sk-no-11-mine-apt",
     status: "completed",
     district: "Bakırköy",
     address: "Zuhuratbaba Mah. Zümrütbahçe Sk. No:11, Bakırköy / İstanbul",
@@ -109,7 +109,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
   {
     id: "static-yuce-tarla-cad-makkas",
     title: "Yüce Tarla Cad. Makkas",
-    slug: "yuce-tarla-cad-makkas",
+    slug: "bakirkoy-yuce-tarla-cad-makkas",
     status: "completed",
     district: "Bakırköy",
     address: "Yüce Tarla Cad., Bakırköy / İstanbul",
