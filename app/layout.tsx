@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics";
 import { getContactInfo } from "@/lib/sanity/content";
 
 // One neutral sans for everything — headlines included — at a wide weight
@@ -91,6 +92,7 @@ export default async function RootLayout({
         <main className="pb-24 md:pb-0">{children}</main>
         <WhatsAppButton />
         <MobileBottomNav />
+        <GoogleAnalytics />
       </body>
     </html>
   );
