@@ -1,23 +1,28 @@
 import type { MetadataRoute } from "next";
-import { getAllProjectSlugs } from "@/lib/sanity/content";
+import { getProjectSitemapEntries } from "@/lib/sanity/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Code-defined pages only change with a new deploy, so the build time is their last modification.
+  const buildTime = new Date();
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: siteUrl, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}/projeler`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${siteUrl}/hakkimizda`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${siteUrl}/iletisim`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${siteUrl}/gizlilik-politikasi`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/binam-riskli-mi`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/bakirkoy-kentsel-donusum-rehberi`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${siteUrl}/kentsel-donusum-istanbul`, changeFrequency: "monthly", priority: 0.9 },
+    { url: siteUrl, lastModified: buildTime, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/projeler`, lastModified: buildTime, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/hakkimizda`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/iletisim`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/gizlilik-politikasi`, lastModified: buildTime, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/binam-riskli-mi`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/bakirkoy-kentsel-donusum-rehberi`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/kentsel-donusum-istanbul`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
   ];
 
-  const slugs = await getAllProjectSlugs();
-  const projectRoutes: MetadataRoute.Sitemap = slugs.map((slug) => ({
+  const projects = await getProjectSitemapEntries();
+  const projectRoutes: MetadataRoute.Sitemap = projects.map(({ slug, updatedAt }) => ({
     url: `${siteUrl}/projeler/${slug}`,
+    // Studio projects: last edit time in Sanity; code-only projects: build time.
+    lastModified: updatedAt ? new Date(updatedAt) : buildTime,
     changeFrequency: "weekly",
     priority: 0.7,
   }));
