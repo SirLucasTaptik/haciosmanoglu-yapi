@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getContactInfo } from "@/lib/sanity/content";
 import { GoogleReviewCard } from "@/components/ui/GoogleReviewCard";
 import { SocialCards } from "@/components/ui/SocialCards";
@@ -17,6 +18,17 @@ export async function Footer() {
         <p className="mt-1 text-xs text-inkMuted">
           {contact.phone} · {contact.email}
         </p>
+        <nav aria-label="Kurumsal" className="mt-4 flex justify-center gap-4 text-xs text-inkMuted">
+          <Link href="/hakkimizda" className="hover:text-ink">
+            Hakkımızda
+          </Link>
+          <Link href="/iletisim" className="hover:text-ink">
+            İletişim
+          </Link>
+          <Link href="/gizlilik" className="hover:text-ink">
+            Gizlilik / KVKK
+          </Link>
+        </nav>
         <p className="mt-4 font-mono text-[10px] text-inkMuted/70">
           © {new Date().getFullYear()} {contact.companyName} — Tüm hakları saklıdır.
         </p>
