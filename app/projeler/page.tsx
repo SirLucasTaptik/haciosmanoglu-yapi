@@ -9,7 +9,8 @@ import { getProjectsByStatus, getProjectsMapEmbedUrl } from "@/lib/sanity/conten
 
 export const metadata: Metadata = {
   title: "Projeler",
-  description: "Devam eden ve tamamlanan kentsel dönüşüm projelerimiz.",
+  description:
+    "Hacıosmanoğlu Yapı'nın Bakırköy'de tamamlanan ve devam eden kentsel dönüşüm projeleri: Zuhuratbaba, İncirli, Kubilay ve Zümrütbahçe'deki binalarımız.",
   alternates: { canonical: "/projeler" },
 };
 

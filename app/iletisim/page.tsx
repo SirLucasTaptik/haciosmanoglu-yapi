@@ -10,7 +10,8 @@ import { CONTACT_MAILTO } from "@/lib/data/contactEmail";
 
 export const metadata: Metadata = {
   title: "İletişim",
-  description: "Hacıosmanoğlu Yapı ile iletişime geçin — ücretsiz keşif talebinde bulunun.",
+  description:
+    "Bakırköy kentsel dönüşüm için Hacıosmanoğlu Yapı ile iletişime geçin: telefon, WhatsApp, e-posta ve ofis konumu. Ücretsiz keşif talebinde bulunun.",
   alternates: { canonical: "/iletisim" },
 };
 

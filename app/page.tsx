@@ -58,6 +58,9 @@ export default async function HomePage() {
               className="rounded-full object-cover"
             />
           </span>
+          <p className="mb-5 rounded-full border border-gold/40 bg-obsidian/60 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.25em] text-gold-light backdrop-blur">
+            1984&apos;ten beri · İki nesil
+          </p>
           <h1 className="font-display text-display-lg leading-[1.05] tracking-tight text-porcelain">{hero.headline}</h1>
           <p className="mt-6 max-w-md text-lg text-porcelain/80">{hero.subheadline}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -115,6 +118,59 @@ export default async function HomePage() {
           <FeaturedProjects projects={projects} />
         </FadeInSection>
       )}
+
+      {/* Heritage — founding year and two generations, linked to the About page */}
+      <FadeInSection className="bg-obsidian py-24">
+        <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div>
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-gold">1984&apos;ten beri</p>
+            <h2 className="font-display text-display-md text-porcelain">İki nesil, tek imza.</h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-porcelain/75">
+              Hacıosmanoğlu Yapı, 1984 yılında İrfan Cem Hacıosmanoğlu tarafından kuruldu. Etik ve dürüst anlayışla
+              başlayan bu yolculuk, ikinci nesil Ömer Faruk Hacıosmanoğlu&apos;nun yenilikçi ve vizyoner atılımlarıyla
+              ileriye taşındı. Bugün iki nesil birlikte çalışıyor.
+            </p>
+            <dl className="mt-8 grid max-w-md grid-cols-2 gap-6">
+              <div>
+                <dt className="text-sm text-porcelain/60">Kuruluş</dt>
+                <dd className="font-display text-4xl font-bold text-gold">1984</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-porcelain/60">Aile şirketi</dt>
+                <dd className="font-display text-4xl font-bold text-gold">2 nesil</dd>
+              </div>
+            </dl>
+            <Link
+              href="/hakkimizda"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline"
+            >
+              Hikayemizi okuyun <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { name: "İrfan Cem Hacıosmanoğlu", role: "Kurucu", src: "/team/irfan-cem-haciosmanoglu.jpg" },
+              { name: "Ömer Faruk Hacıosmanoğlu", role: "2. Nesil", src: "/team/omer-faruk-haciosmanoglu.jpg" },
+            ].map((f) => (
+              <figure key={f.name} className="overflow-hidden rounded-2xl bg-white/5">
+                <div className="relative aspect-[4/5] w-full">
+                  <Image
+                    src={f.src}
+                    alt={f.name}
+                    fill
+                    sizes="(min-width: 1024px) 280px, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="p-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{f.role}</p>
+                  <p className="mt-1 text-sm font-semibold leading-snug text-porcelain">{f.name}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </FadeInSection>
 
       {/* Why us — alternating light-grey section, Apple's classic rhythm */}
       <FadeInSection className="bg-canvasAlt py-24">

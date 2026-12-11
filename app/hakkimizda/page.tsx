@@ -8,7 +8,8 @@ import { getAboutContent } from "@/lib/sanity/content";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
-  description: "Hacıosmanoğlu Yapı'nın hikayesi, misyonu, vizyonu ve değerleri.",
+  description:
+    "1984'ten bu yana iki nesildir kentsel dönüşüm yapan Hacıosmanoğlu Yapı'nın hikayesi, kurucuları, misyonu ve değerleri.",
   alternates: { canonical: "/hakkimizda" },
 };
 
