@@ -51,44 +51,48 @@ export default async function AboutPage() {
     <div className="bg-canvas">
       <div className="container-page pb-10 pt-24 md:pt-32">
         <Breadcrumbs items={[{ label: "Ana Sayfa", href: "/" }, { label: "Hakkımızda" }]} />
-        <div className="mt-6 max-w-2xl">
-          <SectionEyebrow>Hakkımızda</SectionEyebrow>
-          <h1 className="font-display text-display-lg text-ink">Hikayemiz.</h1>
-          <div className="mt-6">
-            {historyIsRichText ? (
-              <RichText value={about.history as never} />
-            ) : (
-              <div className="space-y-4">
-                {(about.history as string).split("\n\n").map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-inkMuted">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            )}
+        <div className="mt-6 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-16">
+          <div className="max-w-2xl">
+            <SectionEyebrow>Hakkımızda</SectionEyebrow>
+            <h1 className="font-display text-display-lg text-ink">Hikayemiz.</h1>
+            <div className="mt-6">
+              {historyIsRichText ? (
+                <RichText value={about.history as never} />
+              ) : (
+                <div className="space-y-4">
+                  {(about.history as string).split("\n\n").map((paragraph) => (
+                    <p key={paragraph.slice(0, 32)} className="text-base leading-relaxed text-inkMuted">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        <h2 className="mt-16 font-display text-display-md text-ink">İki nesil, tek imza.</h2>
-        <div className="mt-8 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
-          {FOUNDERS.map((f) => (
-            <figure key={f.name} className="overflow-hidden rounded-3xl bg-canvasAlt">
-              <div className="relative aspect-[4/5] w-full">
-                <Image
-                  src={f.imageUrl}
-                  alt={f.name}
-                  fill
-                  sizes="(min-width: 640px) 450px, 100vw"
-                  className="object-cover object-top"
-                />
-              </div>
-              <figcaption className="p-6 md:p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">{f.role}</p>
-                <p className="mt-2 font-display text-2xl text-ink">{f.name}</p>
-                <p className="mt-2 text-sm leading-relaxed text-inkMuted">{f.note}</p>
-              </figcaption>
-            </figure>
-          ))}
+          <div className="lg:pt-24">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">İki nesil, tek imza</p>
+            <div className="mt-4 grid grid-cols-2 gap-4">
+              {FOUNDERS.map((f) => (
+                <figure key={f.name} className="overflow-hidden rounded-2xl bg-canvasAlt">
+                  <div className="relative aspect-[4/5] w-full">
+                    <Image
+                      src={f.imageUrl}
+                      alt={f.name}
+                      fill
+                      sizes="(min-width: 1024px) 280px, 50vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="p-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{f.role}</p>
+                    <p className="mt-1 font-semibold leading-snug text-ink">{f.name}</p>
+                    <p className="mt-1.5 hidden text-xs leading-relaxed text-inkMuted sm:block">{f.note}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         </div>
 
         <h2 className="mt-16 font-display text-display-md text-ink">1984&apos;ten bugüne.</h2>
