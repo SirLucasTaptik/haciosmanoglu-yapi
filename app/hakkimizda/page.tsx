@@ -84,9 +84,10 @@ export default async function AboutPage() {
                     <Image
                       src={f.imageUrl}
                       alt={f.name}
-                      fill
+                      width={800}
+                      height={1000}
                       sizes="(min-width: 1024px) 280px, 50vw"
-                      className="object-cover object-top"
+                      className="absolute inset-0 h-full w-full object-cover object-top"
                     />
                   </div>
                   <figcaption className="p-4">

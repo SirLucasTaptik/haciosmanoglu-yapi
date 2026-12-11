@@ -11,9 +11,10 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           <Image
             src={project.heroImageUrl}
             alt={project.title}
-            fill
+            width={1200}
+            height={800}
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
           />
           <span
             className={`absolute left-3 top-3 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-obsidian ${
