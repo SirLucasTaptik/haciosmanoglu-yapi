@@ -1,6 +1,15 @@
+import Link from "next/link";
 import { getContactInfo } from "@/lib/sanity/content";
 import { GoogleReviewCard } from "@/components/ui/GoogleReviewCard";
 import { SocialCards } from "@/components/ui/SocialCards";
+
+const FOOTER_LINKS = [
+  { href: "/projeler", label: "Projeler" },
+  { href: "/bakirkoy-kentsel-donusum-rehberi", label: "Bakırköy Kentsel Dönüşüm Rehberi" },
+  { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
+  { href: "/hakkimizda", label: "Hakkımızda" },
+  { href: "/iletisim", label: "İletişim" },
+];
 
 export async function Footer() {
   const contact = await getContactInfo();
@@ -11,7 +20,14 @@ export async function Footer() {
       <div className="mt-4">
         <SocialCards instagramUrl={contact.instagramUrl} facebookUrl={contact.facebookUrl} />
       </div>
-      <div className="mt-12 border-t border-black/8 pt-10">
+      <nav aria-label="Alt menü" className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+        {FOOTER_LINKS.map((l) => (
+          <Link key={l.href} href={l.href} className="text-inkMuted transition-colors hover:text-gold-dark">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-8 border-t border-black/8 pt-10">
         <p className="font-display text-lg font-semibold text-ink">{contact.companyName}</p>
         <p className="mt-2 text-xs text-inkMuted">{contact.address}</p>
         <p className="mt-1 text-xs text-inkMuted">
