@@ -21,7 +21,10 @@ interface HeaderProps {
 
 export function Header({ companyName, phone, phoneHref }: HeaderProps) {
   const pathname = usePathname();
-  const [firstWord, ...rest] = companyName.split(" ");
+  const [rawFirstWord = "", ...rest] = companyName.split(" ");
+  // Brand mark shows the first word in title case even when the official name is all caps (NAP).
+  const lower = rawFirstWord.toLocaleLowerCase("tr");
+  const firstWord = lower.charAt(0).toLocaleUpperCase("tr") + lower.slice(1);
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/8 bg-obsidian/85 backdrop-blur-md">
