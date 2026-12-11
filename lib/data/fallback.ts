@@ -32,12 +32,12 @@ export const DEFAULT_ABOUT = {
 };
 
 export const DEFAULT_CONTACT = {
-  companyName: "Hacıosmanoğlu Yapı",
+  companyName: "HACIOSMANOĞLU YAPI",
   phone: "0533 773 71 80",
   phoneHref: "+905337737180",
   whatsappNumber: "905337737180",
   email: "farukhaciosmanoglu@ymail.com",
-  address: "İncirli Cd. 11, 34145 Bakırköy / İstanbul",
+  address: "Kartaltepe, İncirli Cd. No:16/1, 34158 Bakırköy/İstanbul",
   // Google işletme profili (HACIOSMANOĞLU YAPI) — konum, yol tarifi ve yorumlar
   googleProfileUrl: "https://share.google/buOqU8jojIx5H6NN9",
   instagramUrl: "https://www.instagram.com/haciosmanogluyapi/",

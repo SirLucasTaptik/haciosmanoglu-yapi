@@ -9,7 +9,7 @@ export const contactInfo = defineType({
       name: "companyName",
       title: "Firma Adı",
       type: "string",
-      initialValue: "Hacıosmanoğlu Yapı",
+      initialValue: "HACIOSMANOĞLU YAPI",
     }),
     defineField({
       name: "phone",
@@ -33,7 +33,7 @@ export const contactInfo = defineType({
       name: "address",
       title: "Adres",
       type: "string",
-      initialValue: "İncirli Cd. 11, 34145 Bakırköy / İstanbul",
+      initialValue: "Kartaltepe, İncirli Cd. No:16/1, 34158 Bakırköy/İstanbul",
     }),
     defineField({
       name: "googleProfileUrl",

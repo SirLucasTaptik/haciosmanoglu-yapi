@@ -76,7 +76,8 @@ export default async function RootLayout({
     email: contact.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: contact.address,
+      streetAddress: contact.address.replace(/,?\s*\d{5}.*$/, ""),
+      postalCode: contact.address.match(/\b\d{5}\b/)?.[0],
       addressLocality: "Bakırköy",
       addressRegion: "İstanbul",
       addressCountry: "TR",
