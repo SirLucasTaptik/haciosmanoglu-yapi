@@ -108,6 +108,16 @@ export async function getAllProjectSlugs(): Promise<string[]> {
   return Array.from(new Set([...(docs ?? []).map((d) => d.slug), ...STATIC_PROJECTS.map((p) => p.slug)]));
 }
 
+/** Project slugs with their last Studio edit time (sitemap lastmod). Code-only projects have no date. */
+export async function getProjectSitemapEntries(): Promise<{ slug: string; updatedAt?: string }[]> {
+  const docs: { slug: string; _updatedAt?: string }[] = sanityClient
+    ? await sanityClient.fetch(allProjectSlugsQuery).catch(() => [])
+    : [];
+  const updatedAtBySlug = new Map((docs ?? []).map((d) => [d.slug, d._updatedAt]));
+  const slugs = Array.from(new Set([...(docs ?? []).map((d) => d.slug), ...STATIC_PROJECTS.map((p) => p.slug)]));
+  return slugs.map((slug) => ({ slug, updatedAt: updatedAtBySlug.get(slug) }));
+}
+
 export interface TestimonialData {
   _id: string;
   name: string;

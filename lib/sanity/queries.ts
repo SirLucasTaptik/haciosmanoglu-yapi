@@ -30,7 +30,7 @@ export const projectBySlugQuery = groq`
   }
 `;
 
-export const allProjectSlugsQuery = groq`*[_type == "project" && defined(slug.current)]{"slug": slug.current}`;
+export const allProjectSlugsQuery = groq`*[_type == "project" && defined(slug.current)]{"slug": slug.current, _updatedAt}`;
 
 export const testimonialsQuery = groq`
   *[_type == "testimonial" && defined(text)] | order(coalesce(order, 999) asc, _createdAt desc)[0...6]{
