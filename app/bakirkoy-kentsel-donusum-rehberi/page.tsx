@@ -9,16 +9,18 @@ import { Footer } from "@/components/layout/Footer";
 
 const PATH = "/bakirkoy-kentsel-donusum-rehberi";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
-const TITLE = "Bakırköy Kentsel Dönüşüm Rehberi: Süreç, Başvuru, Devlet Destekleri ve Müteahhit Seçimi";
+const TITLE = "Bakırköy ve İstanbul Kentsel Dönüşüm Rehberi: Süreç, Başvuru, Devlet Destekleri ve Bakırköy Kentsel Dönüşüm Firmaları";
 const DESCRIPTION =
   "Bakırköy kentsel dönüşüm süreci nasıl işler? Riskli yapı tespiti, müteahhit seçimi, devlet destekleri ve resmi başvuru süreçleri hakkında bilgi alın.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Bakırköy Kentsel Dönüşüm Rehberi | Hacıosmanoğlu Yapı" },
+  title: { absolute: "Bakırköy ve İstanbul Kentsel Dönüşüm Rehberi | Hacıosmanoğlu Yapı" },
   description: DESCRIPTION,
   keywords: [
     "Bakırköy kentsel dönüşüm",
     "Bakırköy kentsel dönüşüm firması",
+    "Bakırköy kentsel dönüşüm firmaları",
+    "İstanbul kentsel dönüşüm",
     "riskli yapı tespiti",
     "kentsel dönüşüm kira yardımı",
     "Bakırköy kentsel dönüşüm müdürlüğü",
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
   openGraph: {
     type: "article",
-    title: "Bakırköy Kentsel Dönüşüm Rehberi | Hacıosmanoğlu Yapı",
+    title: "Bakırköy ve İstanbul Kentsel Dönüşüm Rehberi | Hacıosmanoğlu Yapı",
     description: DESCRIPTION,
     url: PATH,
     images: ["/projects/defne-apt.jpg"],
@@ -294,7 +296,7 @@ export default function BakirkoyGuidePage() {
         <header className="mt-6 max-w-3xl">
           <SectionEyebrow>Rehber</SectionEyebrow>
           <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink md:text-5xl">
-            Bakırköy Kentsel Dönüşüm Rehberi: Süreç, Başvuru, Devlet Destekleri ve Müteahhit Seçimi
+            Bakırköy ve İstanbul Kentsel Dönüşüm Rehberi: Süreç, Başvuru, Devlet Destekleri ve Bakırköy Kentsel Dönüşüm Firmaları
           </h1>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-inkMuted">
             <p>
