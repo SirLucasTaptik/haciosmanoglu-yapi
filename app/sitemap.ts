@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/hakkimizda`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/iletisim`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/binam-riskli-mi`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/bakirkoy-kentsel-donusum-rehberi`, changeFrequency: "monthly", priority: 0.9 },
   ];
 
   const slugs = await getAllProjectSlugs();
