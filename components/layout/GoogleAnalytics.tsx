@@ -1,12 +1,12 @@
 import Script from "next/script";
 
 /**
- * Google Analytics 4 etiketi. Ölçüm Kimliği (G-...) Vercel'de
- * NEXT_PUBLIC_GA_MEASUREMENT_ID olarak ayarlanır; boşsa hiçbir şey yüklenmez.
+ * Google Analytics 4 etiketi (Hacıosmanoğlu Yapı mülkü, G-6JHYEQY84K).
+ * Vercel'de NEXT_PUBLIC_GA_MEASUREMENT_ID ayarlanırsa o kullanılır.
  * Etiket sayfanın ilk HTML'inde yer alır (pazarlama panelinin etiket kontrolü bunu arar).
  */
 export function GoogleAnalytics() {
-  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-6JHYEQY84K";
   if (!id || !/^G-[A-Z0-9]+$/.test(id)) return null;
   return (
     <>
