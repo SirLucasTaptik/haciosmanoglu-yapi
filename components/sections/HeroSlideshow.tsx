@@ -48,11 +48,12 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
             <Image
               src={slide.imageUrl}
               alt={slide.title ?? "Hacıosmanoğlu Yapı"}
-              fill
+              width={1920}
+              height={1080}
               priority={i === 0}
               sizes="100vw"
               className={clsx(
-                "object-cover object-[center_35%]",
+                "absolute inset-0 h-full w-full object-cover object-[center_35%]",
                 i === index && (i % 2 === 0 ? "kenburns-a" : "kenburns-b"),
               )}
               // Re-key on each cycle so the zoom restarts when a slide comes back around.

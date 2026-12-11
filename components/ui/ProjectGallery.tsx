@@ -55,10 +55,11 @@ export function ProjectGallery({ images, alt }: { images: string[]; alt: string 
         <Image
           src={currentImage}
           alt={alt}
-          fill
+          width={1600}
+          height={1000}
           priority
           sizes="(max-width: 768px) 100vw, 80vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
         />
         <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-obsidian/70 px-3 py-1.5 text-xs font-medium text-porcelain backdrop-blur">
           <Expand size={13} /> Büyüt
@@ -89,7 +90,7 @@ export function ProjectGallery({ images, alt }: { images: string[]; alt: string 
           onTouchEnd={onTouchEnd}
         >
           <div className="relative h-[85vh] w-[94vw]">
-            <Image src={currentImage} alt={alt} fill sizes="94vw" className="object-contain" />
+            <Image src={currentImage} alt={alt} width={1600} height={1000} sizes="94vw" className="absolute inset-0 h-full w-full object-contain" />
           </div>
           <button
             onClick={() => setOpen(false)}
