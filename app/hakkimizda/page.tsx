@@ -30,17 +30,21 @@ const FOUNDERS = [
 const MILESTONES = [
   { year: "1984", title: "Kuruluş", text: "İrfan Cem Hacıosmanoğlu, Hacıosmanoğlu Yapı'yı kurdu." },
   {
-    year: "2. Nesil",
-    title: "Yeni vizyon",
-    text: "Ömer Faruk Hacıosmanoğlu, yenilikçi atılımlarla firmayı ileri taşıdı.",
+    year: "1984 – 2010",
+    title: "Bağcılar · Güneşli · Güngören",
+    text: "Bağcılar, Güneşli ve Güngören bölgelerinde kentsel dönüşüm projeleri.",
   },
-  { year: "2020", title: "Mine Apt.", text: "Yeni İncirli Yolu No:23 Mine Apt. teslim edildi." },
   {
-    year: "2023",
-    title: "Defne & Mine Apt.",
-    text: "İncirli Cad. Defne Apt. ve Zümrütbahçe Sk. Mine Apt. teslim edildi.",
+    year: "2010'dan bugüne",
+    title: "Bakırköy",
+    text: "Bakırköy bölgesinde kentsel dönüşüm projeleri.",
   },
-  { year: "Bugün", title: "Yeni projeler", text: "Zuhuratbaba Cad. Dört Yol Köşesi projesi devam ediyor." },
+  { year: "2026", title: "Muğla · Bodrum", text: "Muğla Bodrum bölgesinde yeni projeler." },
+  {
+    year: "Bugün",
+    title: "İki nesil birlikte",
+    text: "1. nesil İrfan Cem Hacıosmanoğlu ve 2. nesil Ömer Faruk Hacıosmanoğlu birlikte çalışıyor.",
+  },
 ];
 
 export default async function AboutPage() {
