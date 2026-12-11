@@ -3,6 +3,7 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { RiskQuiz } from "@/components/sections/RiskQuiz";
+import { FaqList } from "@/components/sections/FaqList";
 import { getContactInfo } from "@/lib/sanity/content";
 
 export const metadata: Metadata = {
@@ -30,6 +31,15 @@ export default async function RiskQuizPage() {
           <div className="mt-10">
             <RiskQuiz whatsappNumber={contact.whatsappNumber} />
           </div>
+
+          <FaqList
+            questions={[
+              "Binamın riskli olup olmadığını nasıl öğrenirim?",
+              "Kat malikleri arasında oy birliği gerekli mi?",
+              "Kira yardımı alabilir miyim?",
+            ]}
+            className="mt-16"
+          />
         </div>
       </div>
       <Footer />

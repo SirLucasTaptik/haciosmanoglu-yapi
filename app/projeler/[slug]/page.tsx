@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Footer } from "@/components/layout/Footer";
 import { LocationCard } from "@/components/ui/LocationCard";
+import { ProcessStepsSection } from "@/components/sections/ProcessStepsSection";
+import { FaqList } from "@/components/sections/FaqList";
 import { getAllProjectSlugs, getProjectBySlug } from "@/lib/sanity/content";
 
 interface Props {
@@ -98,6 +100,13 @@ export default async function ProjectDetailPage({ params }: Props) {
             className="mt-8 max-w-5xl"
           />
         </div>
+
+        <ProcessStepsSection className="mt-16 max-w-5xl" />
+
+        <FaqList
+          questions={["Kat karşılığı ile nakit anlaşma arasındaki fark nedir?", "İnşaat süresince nasıl bilgilendirileceğim?"]}
+          className="mt-16 max-w-3xl"
+        />
       </div>
       <Footer />
     </div>
