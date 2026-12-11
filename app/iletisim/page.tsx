@@ -5,6 +5,8 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LocationCard } from "@/components/ui/LocationCard";
 import { Footer } from "@/components/layout/Footer";
+import { ProcessStepsSection } from "@/components/sections/ProcessStepsSection";
+import { FaqList } from "@/components/sections/FaqList";
 import { getContactInfo } from "@/lib/sanity/content";
 import { CONTACT_MAILTO } from "@/lib/data/contactEmail";
 
@@ -89,6 +91,13 @@ export default async function ContactPage() {
             <h2 className="font-display text-display-md text-ink">Bizi ziyaret edin.</h2>
             <LocationCard address={contact.address} directionsUrl={contact.googleProfileUrl} className="mt-8" />
           </div>
+
+          <ProcessStepsSection className="mt-16" />
+
+          <FaqList
+            questions={["Ücretsiz keşif için ne yapmalıyım?", "Kat karşılığı ile nakit anlaşma arasındaki fark nedir?"]}
+            className="mt-16 max-w-3xl"
+          />
         </div>
       </div>
       <Footer />

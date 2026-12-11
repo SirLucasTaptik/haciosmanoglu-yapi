@@ -5,6 +5,8 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
+import { ProcessStepsSection } from "@/components/sections/ProcessStepsSection";
+import { FaqList } from "@/components/sections/FaqList";
 import { getProjectsByStatus, getProjectsMapEmbedUrl } from "@/lib/sanity/content";
 
 export const metadata: Metadata = {
@@ -80,6 +82,13 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             />
           </div>
         )}
+
+        <ProcessStepsSection className="mt-16" />
+
+        <FaqList
+          questions={["İnşaat süresince nasıl bilgilendirileceğim?", "Süreç ne kadar sürer?"]}
+          className="mt-16 max-w-3xl"
+        />
       </div>
       <Footer />
     </div>
