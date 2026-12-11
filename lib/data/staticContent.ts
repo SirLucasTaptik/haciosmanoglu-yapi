@@ -31,12 +31,12 @@ export const FAQ_ITEMS = [
   {
     question: "Binamın riskli olup olmadığını nasıl öğrenirim?",
     answer:
-      "Riskli yapı tespiti, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı tarafından lisanslandırılmış kuruluşlar tarafından yapılır. Malik başvurusuyla binadan beton (karot) numuneleri alınır, rapor hazırlanır ve onay için ilgili müdürlüğe sunulur. Ücretsiz keşifte binanızı değerlendirip bu süreci sizin adınıza başlatabiliriz. Ön fikir edinmek için sitemizdeki \"Binam riskli mi?\" testini de kullanabilirsiniz.",
+      'Riskli yapı tespiti, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı tarafından lisanslandırılmış kuruluşlar tarafından yapılır. Malik başvurusuyla binadan beton (karot) numuneleri alınır, rapor hazırlanır ve onay için ilgili müdürlüğe sunulur. Ücretsiz keşifte binanızı değerlendirip bu süreci sizin adınıza başlatabiliriz. Ön fikir edinmek için sitemizdeki "Binam riskli mi?" testini de kullanabilirsiniz.',
   },
   {
     question: "Kat malikleri arasında oy birliği gerekli mi?",
     answer:
-      "Hayır. 6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun'a göre, riskli yapı kararından sonra uygulama kararı için maliklerin hisseleri oranında en az üçte iki çoğunluğu yeterlidir. Karara katılmayan maliklerin hisseleri, kanunda öngörülen usulle diğer maliklere satılabilir.",
+      "Hayır. 6306 sayılı Kanun'da 2023 yılında yapılan değişiklikle, riskli yapılarda uygulama kararı artık maliklerin hisseleri (arsa payları) oranında salt çoğunluğuyla, yani yarıdan fazlasıyla alınabiliyor. Çoğunluk kişi sayısına göre değil, arsa paylarına göre hesaplanır. Karara katılmayan maliklerin hisseleri, kanunda öngörülen usulle satışa çıkarılabilir. Binanızın durumunu bir avukatla birlikte değerlendirmenizi öneririz.",
   },
   {
     question: "Kira yardımı alabilir miyim?",
