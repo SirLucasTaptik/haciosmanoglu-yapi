@@ -10,6 +10,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { HeroSlideshow, type HeroSlide } from "@/components/sections/HeroSlideshow";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { BakirkoyRenewalSection } from "@/components/sections/BakirkoyRenewalSection";
 import { ShieldCheck, Clock3, Eye, Users, ShieldQuestion, ArrowRight } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
 import { getHomepageHero, getContactInfo, getTestimonials, getProjectsByStatus } from "@/lib/sanity/content";
@@ -170,6 +171,11 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+      </FadeInSection>
+
+      {/* Bakırköy kentsel dönüşüm — process, area and why us, in the server-rendered HTML */}
+      <FadeInSection className="bg-canvas py-24">
+        <BakirkoyRenewalSection />
       </FadeInSection>
 
       {/* Why us — alternating light-grey section, Apple's classic rhythm */}
