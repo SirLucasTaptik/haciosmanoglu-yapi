@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/gizlilik-politikasi`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/binam-riskli-mi`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-rehberi`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/istanbul-kentsel-donusum`, changeFrequency: "monthly", priority: 0.8 },
   ];
 
   const slugs = await getAllProjectSlugs();
