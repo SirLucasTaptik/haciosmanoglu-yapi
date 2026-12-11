@@ -9,6 +9,7 @@ const FOOTER_LINKS = [
   { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim", label: "İletişim" },
+  { href: "/gizlilik-politikasi", label: "Gizlilik ve KVKK" },
 ];
 
 export async function Footer() {
