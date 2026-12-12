@@ -3,6 +3,8 @@ import { getAllPosts, getProjectSitemapEntries } from "@/lib/sanity/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Code-defined pages only change with a new deploy, so the build time is their last modification.
   const buildTime = new Date();
