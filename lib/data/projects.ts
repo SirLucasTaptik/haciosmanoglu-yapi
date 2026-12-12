@@ -95,6 +95,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
     status: "completed",
     district: "Bakırköy",
     address: "Zuhuratbaba Mah. Zümrütbahçe Sk. No:11, Bakırköy / İstanbul",
+    mapsUrl: "https://maps.app.goo.gl/L8C2y7SoRKurSXUP9",
     completionYear: 2023,
     progressPercentage: 100,
     heroImageUrl: "/projects/zumrutbahce-sk-mine-apt.jpg",
