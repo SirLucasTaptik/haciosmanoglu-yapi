@@ -131,11 +131,27 @@ export interface TestimonialData {
   source?: "google" | "other";
 }
 
-/** Real customer reviews entered in Studio. Empty → the homepage hides the section (no placeholder reviews). */
+/** Real Google reviews copied into code so they show even before they're entered in Studio. */
+const STATIC_TESTIMONIALS: TestimonialData[] = [
+  {
+    _id: "static-google-eliz-turan",
+    name: "Eliz T.",
+    text: "Hacıosmanoğlu Yapı ile çalıştığımız için kendimizi gerçekten çok şanslı hissediyoruz. Zuhuratbaba'daki Mine Apartmanı'ndaki yeni evimizden çok memnunuz. Mimari tasarımları, kaliteli malzeme kullanımları ve işçilikleri gerçekten çok başarılı. Üstelik tüm bunları oldukça makul fiyatlarla sunuyorlar. Güvenilir, kaliteli ve işini özenle yapan bir inşaat firması arayan herkese gönül rahatlığıyla tavsiye ederim. Tüm ekibe teşekkürler!",
+    rating: 5,
+    project: "Mine Apt., Zuhuratbaba",
+    source: "google",
+  },
+];
+
+/** Real customer reviews: Studio entries first, then the static ones (deduplicated by reviewer name). */
 export async function getTestimonials(): Promise<TestimonialData[]> {
-  if (!sanityClient) return [];
-  const docs = await sanityClient.fetch(testimonialsQuery).catch(() => []);
-  return docs ?? [];
+  const docs: TestimonialData[] = sanityClient
+    ? ((await sanityClient.fetch(testimonialsQuery).catch(() => [])) ?? [])
+    : [];
+  const firstName = (n: string) => (n.trim().split(/\s+/)[0] ?? "").toLocaleLowerCase("tr");
+  const names = new Set(docs.map((d) => firstName(d.name)));
+  const extra = STATIC_TESTIMONIALS.filter((t) => !names.has(firstName(t.name)));
+  return [...docs, ...extra].slice(0, 6);
 }
 
 /**
