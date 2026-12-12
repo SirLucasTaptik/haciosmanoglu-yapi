@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
+import { ClickTracker } from "@/components/analytics/ClickTracker";
+import { CookieConsent } from "@/components/analytics/CookieConsent";
+import { CONSENT_STORAGE_KEY } from "@/lib/analytics";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
@@ -99,10 +102,12 @@ export default async function RootLayout({
         <main className="pb-24 md:pb-0">{children}</main>
         <WhatsAppButton />
         <MobileBottomNav />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="ga4" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+        <ClickTracker />
+        <CookieConsent />
+        <Script id="ga4" strategy="beforeInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var c=null;try{c=localStorage.getItem('${CONSENT_STORAGE_KEY}')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:c==='granted'?'granted':'denied'});gtag('js',new Date());gtag('config','${GA_ID}');`}
         </Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
       </body>
     </html>
   );
