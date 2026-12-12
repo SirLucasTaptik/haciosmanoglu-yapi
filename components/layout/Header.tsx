@@ -9,6 +9,7 @@ import { clsx } from "clsx";
 const NAV_LINKS = [
   { href: "/", label: "Ana Sayfa" },
   { href: "/projeler", label: "Projeler" },
+  { href: "/bakirkoy-kentsel-donusum-rehberi", label: "Rehber" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim", label: "İletişim" },
 ];

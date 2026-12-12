@@ -10,8 +10,9 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { HeroSlideshow, type HeroSlide } from "@/components/sections/HeroSlideshow";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { GuideFeature } from "@/components/sections/GuideFeature";
 import { BakirkoyRenewalSection } from "@/components/sections/BakirkoyRenewalSection";
-import { ShieldCheck, Clock3, Eye, Users, ShieldQuestion, ArrowRight } from "lucide-react";
+import { ShieldCheck, Clock3, Eye, Users, ShieldQuestion, ArrowRight, BookOpen } from "lucide-react";
 import { WHY_US, PROCESS_STEPS } from "@/lib/data/staticContent";
 import { getHomepageHero, getContactInfo, getTestimonials, getProjectsByStatus } from "@/lib/sanity/content";
 
@@ -70,6 +71,12 @@ export default async function HomePage() {
               {hero.secondaryCtaLabel}
             </Button>
           </div>
+          <Link
+            href="/bakirkoy-kentsel-donusum-rehberi"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-porcelain/85 underline decoration-gold/60 underline-offset-4 hover:text-gold-light"
+          >
+            <BookOpen size={16} className="text-gold" /> Bakırköy Kentsel Dönüşüm Rehberi
+          </Link>
         </div>
       </section>
 
@@ -111,6 +118,11 @@ export default async function HomePage() {
             </span>
           </Link>
         </div>
+      </FadeInSection>
+
+      {/* Bakırköy guide — promoted SEO content page */}
+      <FadeInSection className="bg-canvas pb-24">
+        <GuideFeature />
       </FadeInSection>
 
       {/* Featured projects — swipeable showcase of the company's own buildings */}
