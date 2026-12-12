@@ -59,6 +59,7 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
     status: "completed",
     district: "Bakırköy",
     address: "İncirli Cd. No:16, Bakırköy / İstanbul",
+    mapsUrl: "https://maps.app.goo.gl/uGTXYPzB1p5nm2Kd9",
     completionYear: 2023,
     progressPercentage: 100,
     heroImageUrl: "/projects/defne-apt.jpg",
