@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ProjectCardData } from "@/types/project";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
-export function ProjectCard({ project }: { project: ProjectCardData }) {
+export function ProjectCard({ project, priority = false }: { project: ProjectCardData; priority?: boolean }) {
   return (
     <Link href={`/projeler/${project.slug}`} className="fade-up group block">
       <div className="overflow-hidden rounded-3xl bg-white shadow-sm transition-shadow group-hover:shadow-md">
@@ -13,7 +13,8 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             alt={project.title}
             width={1200}
             height={800}
-            sizes="(max-width: 768px) 100vw, 33vw"
+            priority={priority}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <span

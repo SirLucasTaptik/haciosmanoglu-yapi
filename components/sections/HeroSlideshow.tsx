@@ -21,6 +21,25 @@ const SLIDE_MS = 6000;
 export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [cycle, setCycle] = useState(0); // restarts the progress-bar animation on every slide change
+  // Only the first photo loads up front; the rest are mounted after the page has loaded so they
+  // don't compete with it for bandwidth (they sit in the viewport at opacity 0, so lazy-loading won't help).
+  const [warm, setWarm] = useState(false);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const start = () => window.setTimeout(() => setWarm(true), 1500);
+    if (document.readyState === "complete") {
+      const t = start();
+      return () => window.clearTimeout(t);
+    }
+    let t: number | undefined;
+    const onLoad = () => (t = start());
+    window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      if (t) window.clearTimeout(t);
+    };
+  }, [slides.length]);
 
   useEffect(() => {
     if (slides.length < 2) return;
@@ -45,20 +64,22 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
               i === index ? "opacity-100" : "opacity-0",
             )}
           >
-            <Image
-              src={slide.imageUrl}
-              alt={slide.title ?? "Hacıosmanoğlu Yapı"}
-              width={1920}
-              height={1080}
-              priority={i === 0}
-              sizes="100vw"
-              className={clsx(
-                "absolute inset-0 h-full w-full object-cover object-[center_35%]",
-                i === index && (i % 2 === 0 ? "kenburns-a" : "kenburns-b"),
-              )}
-              // Re-key on each cycle so the zoom restarts when a slide comes back around.
-              key={i === index ? `active-${cycle}` : "idle"}
-            />
+            {(i === 0 || warm) && (
+              <Image
+                src={slide.imageUrl}
+                alt={slide.title ?? "Hacıosmanoğlu Yapı"}
+                width={1920}
+                height={1080}
+                priority={i === 0}
+                sizes="100vw"
+                className={clsx(
+                  "absolute inset-0 h-full w-full object-cover object-[center_35%]",
+                  i === index && (i % 2 === 0 ? "kenburns-a" : "kenburns-b"),
+                )}
+                // Re-key on each cycle so the zoom restarts when a slide comes back around.
+                key={i === index ? `active-${cycle}` : "idle"}
+              />
+            )}
           </div>
         ))}
       </div>
