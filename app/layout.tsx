@@ -33,6 +33,9 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-6JHYEQY84K";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
 
+// Re-fetch Sanity content at most once a minute, so Studio edits show up without a redeploy.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
