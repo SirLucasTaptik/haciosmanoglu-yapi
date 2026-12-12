@@ -6,7 +6,7 @@ export const DEFAULT_HERO = {
   // Empty → the homepage hero uses the project photos slideshow only.
   backgroundImageUrl: "",
   stats: [
-    { label: "Devam Eden Proje", value: "4" },
+    { label: "Devam Eden Proje", value: "5" },
     { label: "Tamamlanan Proje", value: "63" },
     { label: "Yıllık Tecrübe", value: "40+" },
     { label: "Memnun Aile", value: "500+" },
