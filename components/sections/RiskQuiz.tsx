@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, RotateCcw, MessageCircle, Mail, AlertTriangle, ShieldAlert, ShieldCheck } from "lucide-react";
 import { clsx } from "clsx";
 import { RISK_QUIZ, RISK_RESULTS, scoreRiskQuiz, type RiskLevel } from "@/lib/data/riskQuiz";
 import { CONTACT_EMAIL_RECIPIENTS } from "@/lib/data/contactEmail";
+import { trackEvent } from "@/lib/analytics";
 
 const LEVEL_STYLES: Record<RiskLevel, { badge: string; icon: typeof ShieldAlert }> = {
   high: { badge: "bg-red-50 text-red-700 ring-red-200", icon: ShieldAlert },
@@ -18,7 +19,18 @@ export function RiskQuiz({ whatsappNumber }: { whatsappNumber: string }) {
   const total = RISK_QUIZ.length;
   const done = step >= total;
 
-  const choose = (optionIndex: number) => setAnswers((prev) => [...prev, optionIndex]);
+  const started = useRef(false);
+  const choose = (optionIndex: number) => {
+    if (!started.current) {
+      started.current = true;
+      trackEvent("quiz_start");
+    }
+    setAnswers((prev) => [...prev, optionIndex]);
+  };
+
+  useEffect(() => {
+    if (done) trackEvent("quiz_complete", { risk_level: scoreRiskQuiz(answers).level });
+  }, [done, answers]);
   const back = () => setAnswers((prev) => prev.slice(0, -1));
   const restart = () => setAnswers([]);
 
@@ -77,6 +89,8 @@ export function RiskQuiz({ whatsappNumber }: { whatsappNumber: string }) {
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href={whatsappHref}
+              data-track="quiz_result_send"
+              data-track-detail="whatsapp"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white transition-transform active:scale-95"
@@ -86,6 +100,8 @@ export function RiskQuiz({ whatsappNumber }: { whatsappNumber: string }) {
             </a>
             <a
               href={mailHref}
+              data-track="quiz_result_send"
+              data-track-detail="email"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3.5 text-sm font-semibold text-obsidian transition-transform hover:bg-gold-light active:scale-95"
             >
               <Mail size={16} />
