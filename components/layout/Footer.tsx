@@ -36,7 +36,7 @@ export async function Footer() {
         <p className="mt-1 text-xs text-inkMuted">
           {contact.phone} · {contact.email}
         </p>
-        <p className="mt-4 font-mono text-[10px] text-inkMuted/70">
+        <p className="mt-4 font-mono text-[10px] text-inkMuted">
           © {new Date().getFullYear()} {contact.companyName} — Tüm hakları saklıdır.
         </p>
       </div>

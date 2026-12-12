@@ -54,8 +54,8 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
+          {projects.map((p, i) => (
+            <ProjectCard key={p.id} project={p} priority={i < 3} />
           ))}
         </div>
 
