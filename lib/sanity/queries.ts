@@ -43,3 +43,17 @@ export const projectsMapQuery = groq`*[_type == "siteSettings"][0].projectsMapUr
 export const homepageHeroQuery = groq`*[_type == "homepageHero"][0]`;
 export const aboutContentQuery = groq`*[_type == "aboutContent"][0]`;
 export const contactInfoQuery = groq`*[_type == "contactInfo"][0]{..., "mapCoordinates": mapCoordinates}`;
+
+const postFields = groq`
+  _id,
+  title,
+  "slug": slug.current,
+  excerpt,
+  coverImage,
+  publishedAt,
+  _updatedAt,
+  body
+`;
+
+export const allPostsQuery = groq`*[_type == "post" && defined(slug.current)] | order(publishedAt desc){${postFields}}`;
+export const postBySlugQuery = groq`*[_type == "post" && slug.current == $slug][0]{${postFields}}`;

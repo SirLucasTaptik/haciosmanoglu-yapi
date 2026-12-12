@@ -8,11 +8,15 @@ import {
   allProjectSlugsQuery,
   testimonialsQuery,
   projectsMapQuery,
+  allPostsQuery,
+  postBySlugQuery,
 } from "@/lib/sanity/queries";
 import { mapProjectToCard } from "@/lib/sanity/mappers";
 import { urlForImage } from "@/lib/sanity/image";
 import { DEFAULT_HERO, DEFAULT_ABOUT, DEFAULT_CONTACT } from "@/lib/data/fallback";
 import { STATIC_PROJECTS } from "@/lib/data/projects";
+import { STATIC_POSTS } from "@/lib/data/posts";
+import type { PostData } from "@/types/post";
 import type { ProjectCardData, ProjectStatus } from "@/types/project";
 import type { PortableTextBlock } from "sanity";
 
@@ -143,4 +147,54 @@ export async function getProjectsMapEmbedUrl(): Promise<string | null> {
   const url: string | null = await sanityClient.fetch(projectsMapQuery).catch(() => null);
   const mid = url?.match(/[?&]mid=([\w-]+)/)?.[1];
   return mid ? `https://www.google.com/maps/d/embed?mid=${mid}` : null;
+}
+
+interface RawPost {
+  _id: string;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  coverImage?: { asset?: { _ref?: string } };
+  publishedAt?: string;
+  _updatedAt?: string;
+  body?: PortableTextBlock[];
+}
+
+function mapPost(raw: RawPost): PostData {
+  let coverImageUrl = "/projects/defne-apt.jpg";
+  if (raw.coverImage?.asset) {
+    try {
+      coverImageUrl = urlForImage(raw.coverImage).width(1600).height(900).fit("crop").url();
+    } catch {
+      // keep fallback cover
+    }
+  }
+  return {
+    id: raw._id,
+    title: raw.title,
+    slug: raw.slug,
+    excerpt: raw.excerpt ?? "",
+    coverImageUrl,
+    publishedAt: raw.publishedAt ?? raw._updatedAt?.slice(0, 10) ?? new Date().toISOString().slice(0, 10),
+    updatedAt: raw._updatedAt,
+    body: raw.body ?? [],
+  };
+}
+
+/** Blog posts from Studio merged with code-defined posts (Studio wins on the same slug), newest first. */
+export async function getAllPosts(): Promise<PostData[]> {
+  const docs: RawPost[] = sanityClient ? await sanityClient.fetch(allPostsQuery).catch(() => []) : [];
+  const fromStudio = (docs ?? []).map(mapPost);
+  const studioSlugs = new Set(fromStudio.map((p) => p.slug));
+  return [...fromStudio, ...STATIC_POSTS.filter((p) => !studioSlugs.has(p.slug))].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+}
+
+export async function getPostBySlug(slug: string): Promise<PostData | null> {
+  const doc: RawPost | null = sanityClient
+    ? await sanityClient.fetch(postBySlugQuery, { slug }).catch(() => null)
+    : null;
+  if (doc) return mapPost(doc);
+  return STATIC_POSTS.find((p) => p.slug === slug) ?? null;
 }
