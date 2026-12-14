@@ -238,30 +238,29 @@ export default function BuildQualityPage() {
                 <p className="font-display text-5xl font-bold tracking-tight text-gold md:text-6xl">{f.figure}</p>
                 <h3 className="mt-4 font-semibold">{f.label}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-porcelain/65">{f.detail}</p>
+                {i === 0 && (
+                  <div className="mt-6 rounded-2xl border border-gold/25 bg-white/[0.04] p-5">
+                    <h4 className="font-mono text-xs uppercase tracking-[0.2em] text-gold">C35 beton nedir?</h4>
+                    <p className="mt-3 text-sm leading-relaxed text-porcelain/75">
+                      Beton sınıfı, betonun 28 günlük basınç dayanımını gösterir. TS EN 206 standardında{" "}
+                      <strong className="font-semibold text-porcelain">C35/45</strong> olarak tanımlanan bu sınıfta
+                      beton, silindir numunede en az <strong className="font-semibold text-porcelain">35 MPa</strong>,
+                      küp numunede en az <strong className="font-semibold text-porcelain">45 MPa</strong> karakteristik
+                      basınç dayanımına sahiptir.
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-porcelain/75">
+                      Türkiye Bina Deprem Yönetmeliği, deprem etkisini karşılayan betonarme elemanlarda en az{" "}
+                      <strong className="font-semibold text-porcelain">C25</strong> sınıfı beton kullanılmasını şart
+                      koşar. C35, bu asgari sınıfın iki sınıf üzerindedir (C25/30 → C30/37 → C35/45).
+                    </p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-porcelain/50">
+                      Kaynaklar: TS EN 206 Beton — Özellik, performans, imalat ve uygunluk (Türk Standardları
+                      Enstitüsü); Türkiye Bina Deprem Yönetmeliği (Resmî Gazete, 18 Mart 2018, Sayı 30364).
+                    </p>
+                  </div>
+                )}
               </div>
             ))}
-          </div>
-
-          <div className="mt-6 rounded-3xl border border-gold/25 bg-white/[0.04] p-6 md:p-8">
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-gold">C35 beton nedir?</h3>
-            <div className="mt-4 grid grid-cols-1 gap-6 text-sm leading-relaxed text-porcelain/75 md:grid-cols-2 md:text-[15px]">
-              <p>
-                Beton sınıfı, betonun 28 günlük basınç dayanımını gösterir. TS EN 206 standardında{" "}
-                <strong className="font-semibold text-porcelain">C35/45</strong> olarak tanımlanan bu sınıfta beton,
-                silindir numunede en az <strong className="font-semibold text-porcelain">35 MPa</strong>, küp numunede
-                en az <strong className="font-semibold text-porcelain">45 MPa</strong> karakteristik basınç dayanımına
-                sahiptir.
-              </p>
-              <p>
-                Türkiye Bina Deprem Yönetmeliği, deprem etkisini karşılayan betonarme elemanlarda en az{" "}
-                <strong className="font-semibold text-porcelain">C25</strong> sınıfı beton kullanılmasını şart koşar.
-                C35, bu asgari sınıfın iki sınıf üzerindedir (C25/30 → C30/37 → C35/45).
-              </p>
-            </div>
-            <p className="mt-5 border-t border-white/10 pt-4 text-xs text-porcelain/50">
-              Kaynaklar: TS EN 206 Beton — Özellik, performans, imalat ve uygunluk (Türk Standardları Enstitüsü);
-              Türkiye Bina Deprem Yönetmeliği (Resmî Gazete, 18 Mart 2018, Sayı 30364).
-            </p>
           </div>
 
           <div className="mt-6 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
