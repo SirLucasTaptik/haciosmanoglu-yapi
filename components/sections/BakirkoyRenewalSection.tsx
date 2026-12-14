@@ -33,11 +33,12 @@ export function BakirkoyRenewalSection() {
     <div className="container-page">
       <div className="mx-auto max-w-3xl">
         <SectionEyebrow>Bakırköy</SectionEyebrow>
-        <h2 className="font-display text-display-md text-ink">Bakırköy kentsel dönüşüm: süreç, bölge ve firma seçimi.</h2>
+        <h2 className="font-display text-display-md text-ink">Bakırköy kentsel dönüşüm firması: süreç, bölge ve neden biz.</h2>
 
         <div className="mt-8 space-y-5 text-base leading-relaxed text-inkMuted">
           <p>
-            Hacıosmanoğlu Yapı, 1984&apos;ten bu yana Bakırköy&apos;de faaliyet gösteren bir aile şirketidir. Ofisimiz
+            Hacıosmanoğlu Yapı, 1984&apos;ten bu yana Bakırköy&apos;de faaliyet gösteren bir kentsel dönüşüm firması ve
+            aile şirketidir. Ofisimiz
             Kartaltepe&apos;de, İncirli Caddesi üzerindedir ve Bakırköy&apos;de 40 yılı aşkın kentsel dönüşüm
             tecrübesine sahibiz. Kurucumuz İrfan Cem Hacıosmanoğlu&apos;nun başlattığı bu yolculuğu bugün ikinci nesil
             Ömer Faruk Hacıosmanoğlu ile birlikte sürdürüyoruz.
@@ -50,6 +51,11 @@ export function BakirkoyRenewalSection() {
             kuruluşlarca gerçekleştirilir. Maliklerle kat karşılığı veya nakit anlaşma seçeneklerinden uygun olanı
             belirlendikten sonra yasal izinler alınır ve yıkım yapılır. İnşaat süresince ilerleme yüzdesini ve şantiye
             fotoğraflarını düzenli olarak paylaşır, süreci anahtar teslimi ve garanti belgeleriyle tamamlarız.
+            Riskli yapılarda maliklerin karar alma oranıyla ilgili 2023 değişikliğini{" "}
+            <Link href="/blog/kentsel-donusumde-salt-cogunluk-kurali" className="font-semibold text-gold hover:underline">
+              Kentsel dönüşümde salt çoğunluk kuralı
+            </Link>{" "}
+            yazımızda anlattık.
           </p>
 
           <h3 className="pt-2 font-semibold text-ink">Bölgedeki projelerimiz</h3>
