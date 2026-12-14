@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/kentsel-donusum-istanbul`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-mudurlugu`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-ofisi`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/ibb-kentsel-donusum-bakirkoy`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/blog`, lastModified: buildTime, changeFrequency: "weekly", priority: 0.7 },
   ];
 
