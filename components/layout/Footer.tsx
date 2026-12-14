@@ -5,6 +5,7 @@ import { SocialCards } from "@/components/ui/SocialCards";
 
 const FOOTER_LINKS = [
   { href: "/projeler", label: "Projeler" },
+  { href: "/yapi-kalitemiz", label: "Yapı Kalitemiz" },
   { href: "/bakirkoy-kentsel-donusum-rehberi", label: "Bakırköy Kentsel Dönüşüm Rehberi" },
   { href: "/kentsel-donusum-istanbul", label: "Kentsel Dönüşüm İstanbul" },
   { href: "/bakirkoy-kentsel-donusum-mudurlugu", label: "Bakırköy Kentsel Dönüşüm Müdürlüğü" },

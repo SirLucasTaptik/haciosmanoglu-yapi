@@ -9,6 +9,7 @@ import { clsx } from "clsx";
 const NAV_LINKS = [
   { href: "/", label: "Ana Sayfa" },
   { href: "/projeler", label: "Projeler" },
+  { href: "/yapi-kalitemiz", label: "Yapı Kalitemiz" },
   { href: "/bakirkoy-kentsel-donusum-rehberi", label: "Rehber" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim", label: "İletişim" },
@@ -29,7 +30,7 @@ export function Header({ companyName, phone, phoneHref }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/8 bg-obsidian/85 backdrop-blur-md">
-      <div className="container-page flex items-center justify-between py-3">
+      <div className="container-page flex items-center justify-between gap-4 py-3">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-gold bg-porcelain p-0.5">
             <Image src="/logo.jpeg" alt={companyName} width={40} height={40} className="rounded-full object-cover" />
@@ -42,7 +43,7 @@ export function Header({ companyName, phone, phoneHref }: HeaderProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-4 md:flex lg:gap-8">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -50,7 +51,7 @@ export function Header({ companyName, phone, phoneHref }: HeaderProps) {
                 key={link.href}
                 href={link.href}
                 className={clsx(
-                  "text-sm font-medium transition-colors",
+                  "whitespace-nowrap text-sm font-medium transition-colors",
                   isActive ? "text-gold" : "text-porcelain/70 hover:text-porcelain"
                 )}
               >
@@ -62,7 +63,7 @@ export function Header({ companyName, phone, phoneHref }: HeaderProps) {
 
         <a
           href={`tel:${phoneHref}`}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-porcelain/25 md:hidden"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-porcelain/25 lg:hidden"
           aria-label="Ara"
         >
           <Phone size={16} className="text-porcelain" />
@@ -70,7 +71,7 @@ export function Header({ companyName, phone, phoneHref }: HeaderProps) {
 
         <a
           href={`tel:${phoneHref}`}
-          className="hidden items-center gap-2 rounded-full border border-porcelain/25 px-4 py-2 text-sm font-medium text-porcelain transition-colors hover:border-gold hover:text-gold md:flex"
+          className="hidden items-center gap-2 rounded-full border border-porcelain/25 px-4 py-2 text-sm font-medium text-porcelain transition-colors hover:border-gold hover:text-gold lg:flex"
         >
           <Phone size={15} /> {phone}
         </a>
