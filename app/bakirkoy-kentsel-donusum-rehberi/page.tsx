@@ -6,6 +6,7 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Footer } from "@/components/layout/Footer";
+import { getContactInfo } from "@/lib/sanity/content";
 
 const PATH = "/bakirkoy-kentsel-donusum-rehberi";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
@@ -40,6 +41,7 @@ const TOC = [
   { id: "neden-onemli", label: "Neden önemli?" },
   { id: "surec", label: "Süreç nasıl işler?" },
   { id: "firma-secimi", label: "Firma seçimi" },
+  { id: "istanbul-kentsel-donusum", label: "İstanbul kentsel dönüşüm" },
   { id: "belediye", label: "Bakırköy Kentsel Dönüşüm Müdürlüğü" },
   { id: "ibb", label: "İBB'nin rolü" },
   { id: "devlet-destekleri", label: "Devlet destekleri" },
@@ -196,6 +198,25 @@ const FAQ = [
   },
 ];
 
+const ISTANBUL_FAQ = [
+  {
+    q: "İstanbul kentsel dönüşüm sürecine nereden başlamalıyım?",
+    a: "İlk adım, binanın mevcut durumunun değerlendirilmesidir. Hacıosmanoğlu Yapı olarak yerinde inceleme ve ön değerlendirmeyi ücretsiz keşif kapsamında yapıyoruz; resmi riskli yapı tespiti ise Bakanlık tarafından lisanslandırılmış kuruluşlarca gerçekleştirilir.",
+  },
+  {
+    q: "Hacıosmanoğlu Yapı İstanbul'un hangi bölgelerinde kentsel dönüşüm yaptı?",
+    a: "1984 ile 2010 yılları arasında Bağcılar, Güneşli ve Güngören bölgelerinde projeler yürüttük. 2010'dan bu yana Bakırköy'deki kentsel dönüşüm projelerine odaklanıyoruz.",
+  },
+  {
+    q: "Kentsel dönüşümde hangi anlaşma modellerini sunuyorsunuz?",
+    a: "Kat karşılığı ve nakit anlaşma seçenekleri sunuyoruz. Binanız için hangi modelin uygun olduğunu imar durumu ve maliklerin beklentileri doğrultusunda keşif sonrasında birlikte belirliyoruz.",
+  },
+  {
+    q: "Bakırköy kentsel dönüşüm firmaları arasında seçim yaparken neye bakmalıyım?",
+    a: "Firmanın bölgede tamamladığı ve devam eden projeleri yerinde görmek; sözleşme koşullarını, teslim takvimini ve teknik şartnameyi karşılaştırmak sağlıklı bir seçim için önemlidir.",
+  },
+];
+
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -244,7 +265,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-export default function BakirkoyGuidePage() {
+export default async function BakirkoyGuidePage() {
+  const contact = await getContactInfo();
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -267,7 +289,7 @@ export default function BakirkoyGuidePage() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({
+      mainEntity: [...ISTANBUL_FAQ, ...FAQ].map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -409,6 +431,81 @@ export default function BakirkoyGuidePage() {
                 </Link>{" "}
                 sayfasında inceleyebilirsiniz.
               </p>
+            </Section>
+
+            <Section id="istanbul-kentsel-donusum" title="İstanbul kentsel dönüşüm: bölge deneyimimiz ve çalışma şeklimiz">
+              <p>
+                İstanbul kentsel dönüşüm süreci her ilçede aynı yasal çerçeveye, yani 6306 sayılı Kanun&apos;a bağlıdır.
+                Ancak binanın bulunduğu parselin imar koşulları, mahallenin yapı stoku ve maliklerin beklentileri her
+                projeyi farklı kılar. Bu nedenle dönüşüm projesinde bölgeyi tanıyan, sahada çalışmış bir ekiple ilerlemek
+                süreci kolaylaştırır.
+              </p>
+              <p>
+                Hacıosmanoğlu Yapı, 1984 yılında İrfan Cem Hacıosmanoğlu tarafından kuruldu. 1984–2010 yılları arasında
+                Bağcılar, Güneşli ve Güngören&apos;de dönüşüm projeleri yürüttük; 2010&apos;dan bu yana çalışmalarımızı
+                Bakırköy&apos;de yoğunlaştırıyoruz. Bugün firmayı birinci nesilden İrfan Cem Hacıosmanoğlu ve ikinci
+                nesilden Ömer Faruk Hacıosmanoğlu birlikte yürütüyor. Ofisimiz Bakırköy Kartaltepe&apos;de, İncirli
+                Caddesi üzerinde yer alıyor.
+              </p>
+              <h3 className="pt-2 text-xl font-semibold text-ink">Kentsel dönüşüm İstanbul genelinde nasıl ilerler?</h3>
+              <p>
+                Bizimle çalışan bina sahipleri için süreç ücretsiz keşifle başlar: binayı yerinde inceler, ön
+                değerlendirmeyi paylaşırız. Ardından zemin etüdü ve teknik analiz yapılır; kat karşılığı veya nakit
+                anlaşma seçeneklerinden binanıza uygun olanı birlikte belirleriz. Yasal izinler ve yıkımın ardından
+                inşaat başlar ve bu aşamada ilerlemeyi maliklerle düzenli olarak paylaşırız. Süreç, anahtar teslimi ve
+                garanti belgeleriyle tamamlanır. İnşaat süresi binanın büyüklüğüne ve ruhsat sürecine göre değiştiği
+                için takvimi her projede sözleşmeyle birlikte netleştiririz.
+              </p>
+              <h3 className="pt-2 text-xl font-semibold text-ink">
+                Bakırköy kentsel dönüşüm firmaları arasında neden Hacıosmanoğlu Yapı?
+              </h3>
+              <p>
+                Bakırköy&apos;de yürüttüğümüz işleri herkesin görebileceği şekilde paylaşıyoruz. Örneğin Zuhuratbaba
+                Mahallesi, Yeni İncirli Yolu No:23&apos;teki Mine Apartmanı 2020 yılında tamamlanarak hak sahiplerine
+                teslim edildi; Zuhuratbaba Caddesi&apos;nde dört yol köşesindeki projemizin inşaatı ise devam ediyor.
+                Tamamlanan ve devam eden tüm binalarımızı{" "}
+                <Link href="/projeler" className="font-medium text-gold-dark underline underline-offset-4">
+                  projeler
+                </Link>{" "}
+                sayfasında, firmamızın hikâyesini{" "}
+                <Link href="/hakkimizda" className="font-medium text-gold-dark underline underline-offset-4">
+                  hakkımızda
+                </Link>{" "}
+                sayfasında inceleyebilirsiniz. İstanbul genelindeki dönüşüm hizmetimizin özetine ise{" "}
+                <Link href="/kentsel-donusum-istanbul" className="font-medium text-gold-dark underline underline-offset-4">
+                  Kentsel Dönüşüm İstanbul
+                </Link>{" "}
+                sayfasından ulaşabilirsiniz.
+              </p>
+              <div className="divide-y divide-black/8 rounded-3xl bg-white px-6 shadow-sm md:px-8">
+                {ISTANBUL_FAQ.map((f) => (
+                  <details key={f.q} className="group py-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                      <h3>{f.q}</h3>
+                      <ChevronDown
+                        size={18}
+                        className="shrink-0 text-gold transition-transform group-open:rotate-180"
+                      />
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+              <div className="rounded-3xl bg-obsidian p-6 text-porcelain md:p-8">
+                <p className="font-display text-xl font-bold">Binanız için ücretsiz keşif isteyin</p>
+                <p className="mt-2 text-sm text-porcelain/70">
+                  Telefon, WhatsApp veya e-posta ile bize ulaşın; binanızı yerinde inceleyip ön değerlendirmeyi
+                  paylaşalım. {contact.address}
+                </p>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <Button href={`tel:${contact.phoneHref}`}>
+                    <Phone size={16} /> Hemen arayın: {contact.phone}
+                  </Button>
+                  <Button href="/iletisim" variant="outline">
+                    İletişim sayfası <ArrowRight size={16} />
+                  </Button>
+                </div>
+              </div>
             </Section>
 
             <Section id="belediye" title="Bakırköy Kentsel Dönüşüm Müdürlüğü nerede? Nasıl iletişim kurulur?">
