@@ -59,7 +59,25 @@ export function BakirkoyRenewalSection() {
             <Link href="/projeler" className="font-semibold text-gold hover:underline">
               Projeler
             </Link>{" "}
-            sayfasında inceleyebilirsiniz. Bölgedeki mahalleler, resmi başvurular ve devlet destekleri hakkında daha
+            sayfasında inceleyebilirsiniz. Örneğin Zuhuratbaba Mahallesi&apos;ndeki{" "}
+            <Link
+              href="/projeler/bakirkoy-yeni-incirli-yolu-no-23-mine-apt"
+              className="font-semibold text-gold hover:underline"
+            >
+              Yeni İncirli Yolu No:23 Mine Apt.
+            </Link>{" "}
+            2020 yılında tamamlanarak hak sahiplerine teslim edildi;{" "}
+            <Link
+              href="/projeler/bakirkoy-zuhuratbaba-cad-dort-yol-kosesi"
+              className="font-semibold text-gold hover:underline"
+            >
+              Zuhuratbaba Cad. Dört Yol Köşesi
+            </Link>{" "}
+            projemizin inşaatı ise devam ediyor. İstanbul genelindeki çalışmalarımız için{" "}
+            <Link href="/kentsel-donusum-istanbul" className="font-semibold text-gold hover:underline">
+              Kentsel Dönüşüm İstanbul
+            </Link>{" "}
+            sayfamıza bakabilirsiniz. Bölgedeki mahalleler, resmi başvurular ve devlet destekleri hakkında daha
             ayrıntılı bilgi için{" "}
             <Link href="/bakirkoy-kentsel-donusum-rehberi" className="font-semibold text-gold hover:underline">
               Bakırköy Kentsel Dönüşüm Rehberi
@@ -76,7 +94,11 @@ export function BakirkoyRenewalSection() {
             <Link href="/hakkimizda" className="font-semibold text-gold hover:underline">
               Hakkımızda
             </Link>{" "}
-            sayfasında okuyabilirsiniz.
+            sayfasında okuyabilirsiniz. Binanız için ücretsiz keşif planlamak isterseniz{" "}
+            <Link href="/iletisim" className="font-semibold text-gold hover:underline">
+              İletişim
+            </Link>{" "}
+            sayfamızdan telefon, WhatsApp veya e-posta ile bize ulaşabilirsiniz.
           </p>
         </div>
 
