@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
   { href: "/bakirkoy-kentsel-donusum-rehberi", label: "Bakırköy Kentsel Dönüşüm Rehberi" },
   { href: "/kentsel-donusum-istanbul", label: "Kentsel Dönüşüm İstanbul" },
   { href: "/bakirkoy-kentsel-donusum-mudurlugu", label: "Bakırköy Kentsel Dönüşüm Müdürlüğü" },
+  { href: "/kentsel-donusum-istanbul-kira-yardimi-2026", label: "Kentsel Dönüşüm İstanbul Kira Yardımı 2026" },
   { href: "/blog", label: "Blog" },
   { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
   { href: "/hakkimizda", label: "Hakkımızda" },

@@ -19,7 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-rehberi`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/kentsel-donusum-istanbul`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-mudurlugu`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/blog`, lastModified: buildTime, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${siteUrl}/kentsel-donusum-istanbul-kira-yardimi-2026`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/blog`,lastModified: buildTime, changeFrequency: "weekly", priority: 0.7 },
   ];
 
   const posts = await getAllPosts();
