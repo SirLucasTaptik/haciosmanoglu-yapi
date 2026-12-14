@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { FadeInSection } from "@/components/ui/FadeInSection";
@@ -9,6 +9,7 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Footer } from "@/components/layout/Footer";
 import {
   BRAND_SHOWCASE,
+  OPTIONS_NOTE,
   QUALITY_SECTIONS,
   STRUCTURAL_FIGURES,
   STRUCTURAL_WATERPROOFING,
@@ -56,6 +57,9 @@ function Brands({ item }: { item: SpecItem }) {
   if (!item.brands?.length) return null;
   return (
     <span className="mt-2 flex flex-wrap items-center gap-1.5">
+      {item.alternatives && (
+        <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-gold-dark">Seçenekler:</span>
+      )}
       {item.brands.map((brand, i) => (
         <span key={brand} className="flex items-center gap-1.5">
           {i > 0 && (
@@ -174,8 +178,8 @@ export default function BuildQualityPage() {
             1984&apos;ten bu yana Hacıosmanoğlu Yapı olarak kaliteyi bir bütün olarak ele alıyoruz: taşıyıcı sistemdeki
             beton sınıfından su ve ısı yalıtımına, cephe kaplamasından mutfak menteşesine kadar her katmanı aynı
             titizlikle planlıyor ve uyguluyoruz. Bu sayfada projelerimizde uyguladığımız yapı standartlarını ve tercih
-            ettiğimiz malzemeleri bulabilirsiniz. Her projenin malzeme ve uygulama detayları, yapılan anlaşmaya göre
-            belirlenir.
+            ettiğimiz malzemeleri bulabilirsiniz. Markalar seçeneklerdir ve projeye göre değişir; özel talepler
+            anlaşmaya bağlı olarak uygulanabilir.
           </p>
           <Link
             href="/projeler"
@@ -204,8 +208,16 @@ export default function BuildQualityPage() {
         </div>
       </nav>
 
+      {/* Options note */}
+      <div className="container-page pt-8">
+        <p className="flex items-start gap-3 rounded-2xl border border-gold/30 bg-white px-5 py-4 text-sm leading-relaxed text-ink">
+          <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-gold-dark" />
+          <span>{OPTIONS_NOTE}</span>
+        </p>
+      </div>
+
       {/* Structural quality */}
-      <FadeInSection className="bg-obsidian py-20 text-porcelain md:py-28">
+      <FadeInSection className="mt-8 bg-obsidian py-20 text-porcelain md:py-28">
         <div id="tasiyici-sistem" className="container-page scroll-mt-40">
           <div className="max-w-3xl">
             <SectionEyebrow>01 · Taşıyıcı sistem</SectionEyebrow>
@@ -253,10 +265,11 @@ export default function BuildQualityPage() {
         <div id="markalar" className="container-page scroll-mt-40">
           <div className="max-w-3xl">
             <SectionEyebrow>Markalar</SectionEyebrow>
-            <h2 className="font-display text-display-md text-ink">Tercih ettiğimiz markalar.</h2>
+            <h2 className="font-display text-display-md text-ink">Çalıştığımız markalar.</h2>
             <p className="mt-5 text-base leading-relaxed text-inkMuted md:text-lg">
-              Projelerimizin ilgili kalemlerinde tercih ettiğimiz markalar. Aynı kategorideki markalar birbirinin
-              alternatifidir; her projede hangisinin kullanılacağı yapılan anlaşmaya göre belirlenir.
+              Projelerimizde seçenek olarak yer alan markalar. Aynı kategorideki markalar birbirinin alternatifidir;
+              hangisinin kullanılacağı projeye göre değişir ve genellikle bunlardan biri kullanılır. Özel talepler
+              anlaşmaya bağlı olarak uygulanabilir.
             </p>
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-black/5 sm:grid-cols-3 lg:grid-cols-5">
@@ -301,7 +314,7 @@ export default function BuildQualityPage() {
           </ul>
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-inkMuted">
             Marka adları ilgili firmalara aittir ve yalnızca kullanılan malzemeleri tanımlamak amacıyla yer almaktadır;
-            bağlantılar markaların resmi web sitelerine gider. Bu sayfadaki malzeme ve markalar genel tercihlerimizi
+            bağlantılar markaların resmi web sitelerine gider. Bu sayfadaki malzeme ve markalar seçeneklerimizi
             gösterir; her projenin detayları yapılan anlaşmaya bağlı olarak belirlenir.
           </p>
         </div>
