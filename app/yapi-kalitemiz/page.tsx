@@ -259,21 +259,49 @@ export default function BuildQualityPage() {
             </p>
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-black/5 sm:grid-cols-3 lg:grid-cols-5">
-            {BRAND_SHOWCASE.map((brand) => (
-              <li key={brand.name} className="flex min-h-[7.5rem] flex-col justify-between bg-white p-5">
-                <span className="font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
-                  {brand.name}
-                </span>
-                <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-inkMuted">
-                  {brand.category}
-                </span>
-              </li>
-            ))}
+            {BRAND_SHOWCASE.map((brand) => {
+              const inner = (
+                <>
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
+                      {brand.name}
+                    </span>
+                    {brand.url && (
+                      <ArrowUpRight
+                        size={16}
+                        aria-hidden="true"
+                        className="mt-1 shrink-0 text-inkMuted transition-colors group-hover:text-gold-dark"
+                      />
+                    )}
+                  </span>
+                  <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-inkMuted">
+                    {brand.category}
+                  </span>
+                </>
+              );
+              return (
+                <li key={brand.name} className="flex bg-white">
+                  {brand.url ? (
+                    <a
+                      href={brand.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${brand.name} resmi web sitesi (${brand.category}), yeni sekmede açılır`}
+                      className="group flex min-h-[7.5rem] w-full flex-col justify-between p-5 transition-colors hover:bg-canvas"
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="flex min-h-[7.5rem] w-full flex-col justify-between p-5">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-inkMuted">
-            Marka adları ilgili firmalara aittir ve yalnızca kullanılan malzemeleri tanımlamak amacıyla yer almaktadır.
-            Belirtilen malzeme ve markalar projeye, mimari tasarıma ve mühendislik gereksinimlerine göre değişebilir;
-            her projenin kesin teknik şartnamesini bizden isteyebilirsiniz.
+            Marka adları ilgili firmalara aittir ve yalnızca kullanılan malzemeleri tanımlamak amacıyla yer almaktadır;
+            bağlantılar markaların resmi web sitelerine gider. Belirtilen malzeme ve markalar projeye, mimari tasarıma
+            ve mühendislik gereksinimlerine göre değişebilir.
           </p>
         </div>
       </FadeInSection>
