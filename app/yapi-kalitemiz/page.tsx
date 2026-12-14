@@ -174,7 +174,8 @@ export default function BuildQualityPage() {
             1984&apos;ten bu yana Hacıosmanoğlu Yapı olarak kaliteyi bir bütün olarak ele alıyoruz: taşıyıcı sistemdeki
             beton sınıfından su ve ısı yalıtımına, cephe kaplamasından mutfak menteşesine kadar her katmanı aynı
             titizlikle planlıyor ve uyguluyoruz. Bu sayfada projelerimizde uyguladığımız yapı standartlarını ve tercih
-            ettiğimiz malzemeleri bulabilirsiniz.
+            ettiğimiz malzemeleri bulabilirsiniz. Her projenin malzeme ve uygulama detayları, yapılan anlaşmaya göre
+            belirlenir.
           </p>
           <Link
             href="/projeler"
@@ -254,8 +255,8 @@ export default function BuildQualityPage() {
             <SectionEyebrow>Markalar</SectionEyebrow>
             <h2 className="font-display text-display-md text-ink">Tercih ettiğimiz markalar.</h2>
             <p className="mt-5 text-base leading-relaxed text-inkMuted md:text-lg">
-              Projelerimizin ilgili kalemlerinde şartnamede yer alan veya tercih ettiğimiz markalar. Aynı kategorideki
-              markalar birbirinin alternatifidir; her projede proje koşullarına göre bunlardan biri kullanılır.
+              Projelerimizin ilgili kalemlerinde tercih ettiğimiz markalar. Aynı kategorideki markalar birbirinin
+              alternatifidir; her projede hangisinin kullanılacağı yapılan anlaşmaya göre belirlenir.
             </p>
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-black/5 sm:grid-cols-3 lg:grid-cols-5">
@@ -300,8 +301,8 @@ export default function BuildQualityPage() {
           </ul>
           <p className="mt-6 max-w-3xl text-xs leading-relaxed text-inkMuted">
             Marka adları ilgili firmalara aittir ve yalnızca kullanılan malzemeleri tanımlamak amacıyla yer almaktadır;
-            bağlantılar markaların resmi web sitelerine gider. Belirtilen malzeme ve markalar projeye, mimari tasarıma
-            ve mühendislik gereksinimlerine göre değişebilir.
+            bağlantılar markaların resmi web sitelerine gider. Bu sayfadaki malzeme ve markalar genel tercihlerimizi
+            gösterir; her projenin detayları yapılan anlaşmaya bağlı olarak belirlenir.
           </p>
         </div>
       </FadeInSection>
