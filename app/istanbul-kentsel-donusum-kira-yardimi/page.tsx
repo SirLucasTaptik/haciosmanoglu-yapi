@@ -11,7 +11,7 @@ const PATH = "/istanbul-kentsel-donusum-kira-yardimi";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
 const TITLE = "İstanbul Kentsel Dönüşüm Kira Yardımı";
 const DESCRIPTION =
-  "İstanbul kentsel dönüşüm kira yardımı: kimler başvurabilir, başvuru nereden yapılır, sözleşmede kira desteği nasıl yazılır ve Bakırköy'deki projelerimiz.";
+  "İstanbul kentsel dönüşüm kira yardımı: kimler başvurabilir, başvuru nereden yapılır, süreçte nelere dikkat edilir ve Bakırköy'deki projelerimiz.";
 
 export const metadata: Metadata = {
   title: { absolute: "İstanbul Kentsel Dönüşüm Kira Yardımı | HACIOSMANOĞLU YAPI" },
@@ -42,10 +42,6 @@ const FAQ = [
   {
     q: "Başvuru nereden yapılır?",
     a: "Başvuru e-Devlet üzerindeki 6306 Sayılı Kanun Kapsamında Kira Yardımı Başvurusu hizmetinden yapılabilir. İstanbul'a özel bilgilendirme için Bakanlığın İstanbul il teşkilatının sayfası da incelenebilir.",
-  },
-  {
-    q: "Devlet kira yardımı dışında yükleniciden kira desteği alınabilir mi?",
-    a: "Bu, malikler ile yüklenici arasındaki anlaşmaya bağlıdır. Yüklenicinin inşaat süresince kira desteği verip vermeyeceği, veriyorsa tutarı ve süresi sözleşmeye açıkça yazılmalıdır.",
   },
 ];
 
@@ -101,7 +97,7 @@ export default async function IstanbulKentselDonusumKiraYardimiPage() {
               Binanız yenilenirken nerede oturacağınız, kentsel dönüşüme karar verirken en çok düşündüğünüz konulardan
               biri. İstanbul kentsel dönüşüm kira yardımı, riskli yapıdan tahliye edilen hak sahiplerine devletin
               sağladığı bir destektir. Bu sayfada kimlerin başvurabileceğini, başvurunun nereden yapıldığını ve
-              sözleşmede nelere dikkat etmeniz gerektiğini sade bir dille anlatıyoruz.
+              süreçte nelere dikkat etmeniz gerektiğini sade bir dille anlatıyoruz.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-inkMuted">
               Not: Hacıosmanoğlu Yapı özel bir yapı firmasıdır; kira yardımını ödeyen ya da başvuruyu onaylayan kurum
@@ -161,13 +157,7 @@ export default async function IstanbulKentselDonusumKiraYardimiPage() {
                 yazımız da ortak kararı kolaylaştırır.
               </p>
               <p>
-                Devletin sağladığı kira yardımı ile yüklenicinin verebileceği kira desteği farklı şeylerdir. Yükleniciyle
-                anlaşırken inşaat süresince ayrıca kira desteği verilip verilmeyeceği, veriliyorsa tutarı ve süresi
-                sözleşmeye açıkça yazılmalıdır. Bu ve benzeri maddeler için{" "}
-                <Link href="/blog/kat-karsiligi-sozlesmesi-dikkat-edilecek-10-madde" className={linkClass}>
-                  kat karşılığı sözleşmesinde dikkat edilmesi gereken 10 madde
-                </Link>{" "}
-                yazımızı okuyabilirsiniz. Kira yardımı, kredi faiz desteği ve muafiyetler gibi diğer devlet desteklerinin
+                Kira yardımı, kredi faiz desteği ve muafiyetler gibi diğer devlet desteklerinin
                 resmi kaynak bağlantıları ise{" "}
                 <Link href="/bakirkoy-kentsel-donusum-rehberi" className={linkClass}>
                   Bakırköy Kentsel Dönüşüm Rehberi
