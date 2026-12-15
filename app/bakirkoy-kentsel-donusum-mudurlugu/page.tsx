@@ -144,6 +144,43 @@ export default async function BakirkoyKentselDonusumMudurluguPage() {
 
             <section className="space-y-4">
               <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+                Bakırköy Kentsel Dönüşüm Müdürlüğü görüşmesinden sonra ne olur?
+              </h2>
+              <p>
+                Belediyedeki görüşme çoğu zaman sürecin başlangıcıdır; asıl uzun yol, binanın yeniden yapılmasına karar
+                verildikten sonra başlar. Müdürlükten resmi adımları öğrenen malikler genellikle aynı sorularla karşılaşır:
+                Binamız için hangi anlaşma modeli uygun? Komşularımızla nasıl ortak karara varırız? İnşaatı kime emanet
+                edeceğiz ve süreci nasıl takip edeceğiz? Bu soruların yanıtı resmi kurumların değil, sizin ve
+                çalışacağınız yapı firmasının vereceği kararlara bağlıdır.
+              </p>
+              <p>
+                Bu noktada bizim rolümüz, resmi işlemleri kamu kurumlarına bırakıp inşaat tarafını baştan sona
+                üstlenmektir. Önce binanıza gelip ücretsiz keşif yapar, ön değerlendirmemizi sizinle paylaşırız. Ardından
+                kat karşılığı ya da nakit anlaşma seçeneklerini açıkça anlatır, maliklerin sorularını tek tek yanıtlarız.
+                Anlaşmanın ardından ruhsat, yıkım ve inşaat aşamalarını yürütür, binayı anahtar teslim ederiz. İnşaat
+                boyunca ilerlemeyi fotoğraflarla düzenli olarak paylaştığımız için şantiyeye her gün gelemeseniz de
+                neler olduğunu bilirsiniz.
+              </p>
+              <p>
+                Neden Hacıosmanoğlu Yapı? 1984&apos;te İrfan Cem Hacıosmanoğlu tarafından kurulan firmamız bugün ikinci
+                nesilde Ömer Faruk Hacıosmanoğlu ile çalışıyor. 2010&apos;dan bu yana işlerimizi Bakırköy&apos;de
+                yoğunlaştırdık; ofisimiz de ilçenin içinde, Kartaltepe&apos;de. İncirli Caddesi&apos;ndeki Defne
+                Apartmanı ile Zümrütbahçe Sokak&apos;taki Mine Apartmanı 2023&apos;te teslim ettiğimiz binalar arasında.
+                Projelerimizin yakınında olmak, malik toplantılarına kolayca katılmamızı ve şantiyeyi bizzat izlememizi
+                sağlıyor. Bakırköy&apos;de kentsel dönüşüm kararı veren bir bina sahibiyseniz, tamamlanan binalarımızı{" "}
+                <Link href="/projeler" className={linkClass}>
+                  projeler
+                </Link>{" "}
+                sayfasında inceleyebilir, sorularınız için{" "}
+                <Link href="/iletisim" className={linkClass}>
+                  iletişim
+                </Link>{" "}
+                sayfamızdan ya da telefonla bize ulaşabilirsiniz.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
                 Bakırköy özelinde dikkat edilmesi gerekenler
               </h2>
               <p>
