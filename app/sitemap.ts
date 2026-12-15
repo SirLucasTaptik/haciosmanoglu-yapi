@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-rehberi`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/kentsel-donusum-istanbul`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-mudurlugu`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/bakirkoy-kentsel-donusum-muduru`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-ofisi`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/kentsel-donusum-avukati-bakirkoy`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/istanbul-kentsel-donusum-kira-yardimi-ne-kadar`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
