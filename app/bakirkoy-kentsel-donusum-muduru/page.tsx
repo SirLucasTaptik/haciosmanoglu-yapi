@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -123,6 +123,19 @@ export default async function BakirkoyKentselDonusumMuduruPage() {
                 </a>{" "}
                 en güvenilir kaynaktır.
               </p>
+              <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
+                <h3 className="font-semibold text-ink">Bakırköy Belediyesi Kentsel Dönüşüm Müdürlüğü web sitesi</h3>
+                <p className="mt-3 text-sm">
+                  <a
+                    href="https://www.bakirkoy.bel.tr/tr/mudurluk/kentsel-donusum-mudurlugu/iletisim"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} inline-flex items-center gap-2`}
+                  >
+                    bakirkoy.bel.tr – Kentsel Dönüşüm Müdürlüğü <ArrowUpRight size={16} />
+                  </a>
+                </p>
+              </div>
               <p>
                 Müdürlüğün adresini, telefonunu ve e-posta adresini ayrı bir sayfada bir araya getirdik:{" "}
                 <Link href="/bakirkoy-kentsel-donusum-mudurlugu" className={linkClass}>
