@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     q: "İl müdürlüğünün güncel adres ve telefon bilgisine nereden ulaşırım?",
-    a: "Kamu kurumlarının iletişim bilgileri ve çalışma saatleri değişebilir. Ziyaretten önce Bakanlığın resmi sitelerinden ve e-Devlet'ten güncel bilgiyi teyit etmenizi öneririz.",
+    a: "İstanbul Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü'nün güncel adres ve telefon bilgileri resmi sitesi istanbul.csb.gov.tr adresindeki iletişim sayfasında yer alır. Kamu kurumlarının iletişim bilgileri ve çalışma saatleri değişebileceğinden ziyaretten önce bu sayfadan teyit etmenizi öneririz.",
   },
   {
     q: "Binam için ücretsiz keşif nasıl talep ederim?",
@@ -137,6 +137,58 @@ export default async function KentselDonusumIstanbulIlMudurluguPage() {
                 </Link>{" "}
                 yazımızda adım adım anlattık.
               </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+                İstanbul İl Müdürlüğü bilgileri ve resmi site
+              </h2>
+              <p>
+                Kentsel dönüşüm işlemlerinde İstanbul&apos;daki resmi muhatap, Çevre, Şehircilik ve İklim Değişikliği
+                Bakanlığı&apos;na bağlı İstanbul Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü&apos;dür. Müdürlüğün
+                güncel adres, telefon ve çalışma saati bilgileri resmi sitesindeki iletişim sayfasında yayımlanır.
+                Ziyaretten önce bu bilgileri oradan kontrol etmenizi öneririz.
+              </p>
+              <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
+                <h3 className="font-semibold text-ink">
+                  İstanbul Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü
+                </h3>
+                <ul className="mt-4 space-y-3 text-sm">
+                  <li className="flex gap-3">
+                    <ArrowUpRight size={18} className="mt-0.5 shrink-0 text-gold" />
+                    <a
+                      href="https://istanbul.csb.gov.tr/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      Resmi web sitesi (istanbul.csb.gov.tr)
+                    </a>
+                  </li>
+                  <li className="flex gap-3">
+                    <MapPin size={18} className="mt-0.5 shrink-0 text-gold" />
+                    <a
+                      href="https://istanbul.csb.gov.tr/iletisim"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      Güncel adres ve telefon (resmi iletişim sayfası)
+                    </a>
+                  </li>
+                  <li className="flex gap-3">
+                    <ArrowUpRight size={18} className="mt-0.5 shrink-0 text-gold" />
+                    <a
+                      href="https://www.turkiye.gov.tr/csb-riskli-yapi-tespiti-4609"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      e-Devlet Riskli Yapı Tespiti hizmeti
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </section>
 
             <section className="space-y-4">
