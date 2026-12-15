@@ -138,6 +138,17 @@ export default async function IstanbulKentselDonusumKiraYardimiPage() {
                 </a>{" "}
                 yer alıyor.
               </p>
+              <p>
+                Çevre, Şehircilik ve İklim Değişikliği Bakanlığı İstanbul il teşkilatının kira yardımı sayfası:{" "}
+                <a
+                  href="https://istanbulakdm.csb.gov.tr/kira-yardimi-104466"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${linkClass} break-all`}
+                >
+                  https://istanbulakdm.csb.gov.tr/kira-yardimi-104466
+                </a>
+              </p>
             </section>
 
             <section className="space-y-4">
