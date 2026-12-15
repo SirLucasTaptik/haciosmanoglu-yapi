@@ -114,13 +114,47 @@ export default async function BakirkoyKentselDonusumOfisiPage() {
           <div className="mt-12 space-y-12 text-base leading-relaxed text-inkMuted">
             <section className="space-y-4">
               <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
-                Bakırköy için kentsel dönüşüm ofisimiz
+                Bakırköy kentsel dönüşüm ofisi olarak neler yapıyoruz?
               </h2>
               <p>
                 1984&apos;te İrfan Cem Hacıosmanoğlu tarafından kurulan firmamız, bugün ikinci nesilde Ömer Faruk
                 Hacıosmanoğlu ile birlikte çalışıyor. 2010&apos;dan bu yana işlerimizi Bakırköy&apos;de yoğunlaştırdığımız
                 için ofisimizi de projelerimize yakın, ilçenin içinde tuttuk. Kentsel dönüşüm ofisi Bakırköy&apos;de olan
                 bir firmayla çalışmak; şantiyeyi görmenizi, ekibe kolayca ulaşmanızı ve süreci yakından izlemenizi sağlar.
+              </p>
+              <p>
+                Ofisimize gelen maliklerle ilk olarak binanın bugünkü durumunu konuşuyoruz: yapının yaşı, varsa daha önce
+                hazırlanmış raporlar ve komşular arasındaki karar süreci. Binanızın riskli olup olmadığından emin
+                değilseniz, görüşmeden önce{" "}
+                <Link href="/binam-riskli-mi" className={linkClass}>
+                  Binam riskli mi?
+                </Link>{" "}
+                sayfamızdaki kısa testle bir ön fikir edinebilirsiniz. Bu test resmi tespitin yerine geçmez, ancak hangi
+                sorularla başlayacağınızı netleştirir.
+              </p>
+              <p>
+                Görüşmenin ikinci kısmında anlaşma seçeneklerini anlatıyoruz. Kat karşılığı modelde inşaat giderlerini
+                firmamız üstlenir ve malikler yeni binada önceden belirlenen oranda bağımsız bölüm sahibi olur; nakit
+                modelde ise inşaat bedelini malikler karşılar. Hangisinin size uygun olduğunu binanın imar durumu ve
+                beklentileriniz belirler; bu yüzden kararı ücretsiz keşiften sonra birlikte veriyoruz. Sözleşme
+                imzalamadan önce{" "}
+                <Link href="/blog/kat-karsiligi-sozlesmesi-dikkat-edilecek-10-madde" className={linkClass}>
+                  kat karşılığı sözleşmesinde dikkat edilecek maddeleri
+                </Link>{" "}
+                okumanızı öneririz.
+              </p>
+              <p>
+                Neden bizimle çalışmalısınız? 1984–2010 yılları arasında Bağcılar, Güneşli ve Güngören&apos;de, sonrasında
+                Bakırköy&apos;de dönüşüm projeleri yürüttük. Bakırköy&apos;de teslim ettiğimiz ve inşaatı süren binaları{" "}
+                <Link href="/projeler" className={linkClass}>
+                  projelerimiz
+                </Link>{" "}
+                arasında görebilirsiniz. Teslim tarihini sözleşmeye yazıyor, inşaat boyunca şantiyeden fotoğraflarla
+                sizi bilgilendiriyoruz. Ofis ziyareti için randevu almak ya da önce telefonda konuşmak isterseniz{" "}
+                <Link href="/iletisim" className={linkClass}>
+                  iletişim
+                </Link>{" "}
+                sayfamızdan bize ulaşabilirsiniz.
               </p>
               <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
                 <h3 className="font-semibold text-ink">{contact.companyName}</h3>
