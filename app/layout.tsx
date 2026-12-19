@@ -66,6 +66,7 @@ export default async function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
+    "@id": `${siteUrl}/#organization`,
     name: contact.companyName,
     alternateName: ["Hacıosmanoğlu Yapı", "Haciosmanoglu Yapi", "Hacıosmanoğlu İnşaat"],
     description: "1984'ten bu yana Bakırköy ve İstanbul genelinde kentsel dönüşüm ve konut inşaatı yapan aile şirketi.",
@@ -93,6 +94,16 @@ export default async function RootLayout({
     sameAs: [contact.googleProfileUrl, contact.instagramUrl, contact.facebookUrl],
   };
 
+  const websiteData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: "HACIOSMANOĞLU YAPI",
+    url: `${siteUrl}/`,
+    inLanguage: "tr",
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+
   return (
     <html lang="tr" className={`${inter.variable} ${plexMono.variable}`}>
       <body>
@@ -100,6 +111,11 @@ export default async function RootLayout({
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }}
         />
         <Header companyName={contact.companyName} phone={contact.phone} phoneHref={contact.phoneHref} />
         <main className="pb-24 md:pb-0">{children}</main>
