@@ -142,6 +142,7 @@ export default async function KentselDonusumIstanbulPage() {
               "Ücretsiz keşif için ne yapmalıyım?",
             ]}
             className="mt-16"
+            withJsonLd
           />
 
           <section className="mt-16 rounded-3xl bg-obsidian p-8 text-porcelain md:p-12">

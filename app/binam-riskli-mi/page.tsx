@@ -39,6 +39,7 @@ export default async function RiskQuizPage() {
               "Kira yardımı alabilir miyim?",
             ]}
             className="mt-16"
+            withJsonLd
           />
         </div>
       </div>
