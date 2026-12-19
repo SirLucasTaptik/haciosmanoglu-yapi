@@ -66,8 +66,15 @@ export default async function IstanbulKentselDonusumKiraYardimiPage() {
       "@type": "Article",
       headline: TITLE,
       description: DESCRIPTION,
+      inLanguage: "tr-TR",
       mainEntityOfPage: `${siteUrl}${PATH}`,
-      publisher: { "@type": "Organization", name: contact.companyName, url: siteUrl },
+      author: { "@type": "Organization", name: contact.companyName, url: siteUrl },
+      publisher: {
+        "@type": "Organization",
+        name: contact.companyName,
+        url: siteUrl,
+        logo: { "@type": "ImageObject", url: `${siteUrl}/logo.jpeg` },
+      },
     },
     {
       "@context": "https://schema.org",
