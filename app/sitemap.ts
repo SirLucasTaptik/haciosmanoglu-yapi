@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/kentsel-donusum-avukati-bakirkoy`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/istanbul-kentsel-donusum-kira-yardimi-ne-kadar`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-kat-izni`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/kentsel-donusumde-mansart-cati`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/kentsel-donusum-istanbul-yarisi-bizden`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/muteahhit-secimi-ve-teklif-karsilastirma`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/riskli-yapi-tespiti-ve-karot`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
