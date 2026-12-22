@@ -78,7 +78,11 @@ export default async function KentselDonusumIstanbulPage() {
               </h2>
               <p>
                 İstanbul&apos;daki riskli yapı dönüşümleri 6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi
-                Hakkında Kanun kapsamında yürütülür. Riskli yapı tespiti, Bakanlık tarafından lisanslandırılmış kurum ve
+                Hakkında Kanun kapsamında yürütülür.{" "}
+                <Link href="/riskli-yapi-tespiti-ve-karot" className={linkClass}>
+                  Riskli yapı tespiti
+                </Link>
+                , Bakanlık tarafından lisanslandırılmış kurum ve
                 kuruluşlar aracılığıyla yapılır. Bizimle çalıştığınızda süreç genel olarak şu adımlarla ilerler:
               </p>
               <ol className="mt-6 space-y-4">
