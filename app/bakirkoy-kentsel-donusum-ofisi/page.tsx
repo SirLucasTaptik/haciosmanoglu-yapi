@@ -224,7 +224,11 @@ export default async function BakirkoyKentselDonusumOfisiPage() {
                 Ofisimizin bulunduğu İncirli Caddesi&apos;nde, No:16&apos;daki Defne Apartmanı&apos;nı 2023 yılında
                 tamamlayarak hak sahiplerine teslim ettik. Zuhuratbaba Mahallesi&apos;nde Zümrütbahçe Sokak
                 No:11&apos;deki Mine Apartmanı 2023&apos;te, Yeni İncirli Yolu No:23&apos;teki Mine Apartmanı ise
-                2020&apos;de teslim edildi.{" "}
+                2020&apos;de teslim edildi. Bakırköy&apos;deki{" "}
+                <Link href="/projeler/bakirkoy-yuce-tarla-cad-makkas" className={linkClass}>
+                  Yüce Tarla Cad. Makkas binası
+                </Link>{" "}
+                da tamamlanan işlerimiz arasında.{" "}
                 <Link href="/projeler/bakirkoy-zuhuratbaba-cad-dort-yol-kosesi" className={linkClass}>
                   Zuhuratbaba Caddesi dört yol köşesindeki binamızın
                 </Link>{" "}

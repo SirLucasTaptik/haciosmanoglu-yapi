@@ -79,7 +79,11 @@ export function BakirkoyRenewalSection() {
             >
               Zuhuratbaba Cad. Dört Yol Köşesi
             </Link>{" "}
-            projemizin inşaatı ise devam ediyor. İstanbul genelindeki çalışmalarımız için{" "}
+            projemizin inşaatı ise devam ediyor. Yüce Tarla Caddesi&apos;ndeki{" "}
+            <Link href="/projeler/bakirkoy-yuce-tarla-cad-makkas" className="font-semibold text-gold hover:underline">
+              Yüce Tarla Cad. Makkas
+            </Link>{" "}
+            binamız da tamamlanarak hak sahiplerine teslim edildi. İstanbul genelindeki çalışmalarımız için{" "}
             <Link href="/kentsel-donusum-istanbul" className="font-semibold text-gold hover:underline">
               Kentsel Dönüşüm İstanbul
             </Link>{" "}
