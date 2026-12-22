@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Info } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Info, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { FadeInSection } from "@/components/ui/FadeInSection";
@@ -16,6 +16,7 @@ import {
   type QualitySection,
   type SpecItem,
 } from "@/lib/data/buildQuality";
+import { getContactInfo } from "@/lib/sanity/content";
 
 const PATH = "/yapi-kalitemiz";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haciosmanogluyapi.com";
@@ -128,7 +129,8 @@ function SpecSection({ section, index, alt }: { section: QualitySection; index: 
   );
 }
 
-export default function BuildQualityPage() {
+export default async function BuildQualityPage() {
+  const contact = await getContactInfo();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -338,6 +340,50 @@ export default function BuildQualityPage() {
             bağlantılar markaların resmi web sitelerine gider. Bu sayfadaki malzeme ve markalar seçeneklerimizi
             gösterir; her projenin detayları yapılan anlaşmaya bağlı olarak belirlenir.
           </p>
+        </div>
+      </FadeInSection>
+
+      {/* Konut inşaatı */}
+      <FadeInSection className="bg-canvas py-20 md:py-28">
+        <div id="konut-insaati" className="container-page scroll-mt-40">
+          <div className="max-w-3xl">
+            <SectionEyebrow>Konut inşaatı</SectionEyebrow>
+            <h2 className="font-display text-display-md text-ink">Konut İnşaatında Kalite Anlayışımız</h2>
+            <p className="mt-5 text-base leading-relaxed text-inkMuted md:text-lg">
+              Konut inşaatı, bir ailenin uzun yıllar boyunca içinde yaşayacağı evin temelden çatıya kadar planlanıp
+              inşa edilmesidir. Hacıosmanoğlu Yapı olarak 1984&apos;ten bu yana Bakırköy başta olmak üzere
+              İstanbul&apos;da konut projeleri üretiyor; bu sayfada anlattığımız yapı standartlarını her projemizde aynı
+              özenle uyguluyoruz.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-inkMuted md:text-lg">
+              Projelerimizin büyük bölümü, kentsel dönüşüm kapsamında riskli yapıların yerine inşa edilen
+              apartmanlardan oluşuyor. Son yıllarda Bakırköy&apos;ün Zuhuratbaba ve Kartaltepe mahalleleri ile
+              Bağcılar&apos;ın Hürriyet ve Güneşli mahallelerinde tamamladığımız binalar iskân alarak hak sahiplerine
+              teslim edildi.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-inkMuted md:text-lg">
+              Bizimle yürüttüğünüz bir konut inşaatı; binanızın ve parselinizin incelenmesiyle başlar, anlaşma, ruhsat
+              ve yıkım adımlarıyla ilerler, inşaat ve anahtar teslimiyle tamamlanır. Taşıyıcı sistemden yalıtıma,
+              cepheden iç mekân malzemelerine kadar hangi standartları uyguladığımızı yukarıdaki bölümlerde
+              bulabilirsiniz. Tamamlanan ve devam eden işlerimizi{" "}
+              <Link href="/projeler" className="font-semibold text-ink underline-offset-4 hover:text-gold-dark hover:underline">
+                Projeler
+              </Link>{" "}
+              sayfasında inceleyebilir, binanız için bilgi almak üzere bizi arayabilir ya da{" "}
+              <Link href="/iletisim" className="font-semibold text-ink underline-offset-4 hover:text-gold-dark hover:underline">
+                İletişim
+              </Link>{" "}
+              sayfasından ulaşabilirsiniz.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={`tel:${contact.phoneHref}`}>
+                Hemen Arayın <Phone size={16} />
+              </Button>
+              <Button href="/iletisim" variant="outline">
+                İletişim Bilgileri <ArrowRight size={16} />
+              </Button>
+            </div>
+          </div>
         </div>
       </FadeInSection>
 
