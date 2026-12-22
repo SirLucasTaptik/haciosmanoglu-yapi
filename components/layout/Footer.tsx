@@ -13,6 +13,7 @@ const FOOTER_LINKS = [
   { href: "/kentsel-donusum-avukati-bakirkoy", label: "Kentsel Dönüşüm Avukatı Bakırköy" },
   { href: "/istanbul-kentsel-donusum-kira-yardimi-ne-kadar", label: "Kentsel Dönüşüm Kira Yardımı" },
   { href: "/bakirkoy-kentsel-donusum-kat-izni", label: "Bakırköy Kentsel Dönüşüm Kat İzni" },
+  { href: "/kentsel-donusumde-mansart-cati", label: "Kentsel Dönüşümde Mansart Çatı" },
   { href: "/kentsel-donusum-istanbul-yarisi-bizden", label: "Kentsel Dönüşüm İstanbul Yarısı Bizden" },
   { href: "/blog", label: "Blog" },
   { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
