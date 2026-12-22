@@ -120,7 +120,11 @@ const STEPS: { title: string; body: ReactNode }[] = [
         </p>
         <p>
           Proje sürecinde ilgili belediyenin imar koşulları, yapılaşma hakları, otopark, yangın güvenliği ve güncel yapı
-          mevzuatı dikkate alınır.
+          mevzuatı dikkate alınır. Çatı katında nasıl bir alan oluşturulabileceği de bu koşullara bağlıdır; ayrıntıları{" "}
+          <Link href="/kentsel-donusumde-mansart-cati" className="font-medium text-gold-dark underline underline-offset-4">
+            kentsel dönüşümde mansart çatı
+          </Link>{" "}
+          sayfamızda anlattık.
         </p>
       </>
     ),

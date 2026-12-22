@@ -150,7 +150,12 @@ export default async function BakirkoyKentselDonusumKatIzniPage() {
                 </li>
                 <li>
                   Yapılabilecek inşaat alanı, kat karşılığı anlaşmada maliklere düşecek bağımsız bölümleri doğrudan
-                  etkiler. Anlaşmayı imar durumu netleşmeden kesinleştirmemek gerekir.
+                  etkiler. Anlaşmayı imar durumu netleşmeden kesinleştirmemek gerekir. Çatı katında oluşabilecek alanın
+                  da imar koşullarına bağlı olduğunu{" "}
+                  <Link href="/kentsel-donusumde-mansart-cati" className={linkClass}>
+                    kentsel dönüşümde mansart çatı
+                  </Link>{" "}
+                  yazımızda anlattık.
                 </li>
                 <li>
                   Resmi bilgiler için yalnızca ilgili kurumların sayfalarına güvenin:{" "}
