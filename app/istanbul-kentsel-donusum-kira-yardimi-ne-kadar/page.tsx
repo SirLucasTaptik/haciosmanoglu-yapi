@@ -238,7 +238,11 @@ export default async function IstanbulKentselDonusumKiraYardimiPage() {
                   <Link href="/blog/kat-karsiligi-sozlesmesi-dikkat-edilecek-10-madde" className={linkClass}>
                     kat karşılığı sözleşmesinde dikkat edilecek 10 madde
                   </Link>{" "}
-                  yazımızda ele aldık.
+                  yazımızda ele aldık. Devlet destekleri ve sözleşmelerle ilgili diğer yazılar{" "}
+                  <Link href="/blog" className={linkClass}>
+                    kentsel dönüşüm blogumuzda
+                  </Link>{" "}
+                  yer alıyor.
                 </li>
                 <li>Tahliye ve başvuru takvimini dönüşüm takvimiyle birlikte planlamamak.</li>
               </ul>
