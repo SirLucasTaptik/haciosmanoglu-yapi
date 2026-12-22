@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ProcessStepsSection } from "@/components/sections/ProcessStepsSection";
 import { FaqList } from "@/components/sections/FaqList";
 import { TrackRecordSection } from "@/components/sections/TrackRecordSection";
-import { getProjectsByStatus, getProjectsMapEmbedUrl } from "@/lib/sanity/content";
+import { getContactInfo, getProjectsByStatus, getProjectsMapEmbedUrl } from "@/lib/sanity/content";
 
 export const metadata: Metadata = {
   title: "Projeler",
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     "Hacıosmanoğlu Yapı'nın Bakırköy'de tamamlanan ve devam eden kentsel dönüşüm projeleri: Zuhuratbaba, İncirli, Kubilay ve Zümrütbahçe'deki binalarımız.",
   alternates: { canonical: "/projeler" },
 };
+
+const linkClass = "font-medium text-gold-dark underline underline-offset-4";
 
 const FILTERS = [
   { id: "completed", label: "Tamamlanan" },
@@ -26,7 +28,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const { status: statusParam } = await searchParams;
   // Tamamlanan projeler varsayılan olarak açılır.
   const status = statusParam === "ongoing" ? "ongoing" : "completed";
-  const [projects, projectsMapUrl] = await Promise.all([getProjectsByStatus(status), getProjectsMapEmbedUrl()]);
+  const [projects, projectsMapUrl, contact] = await Promise.all([
+    getProjectsByStatus(status),
+    getProjectsMapEmbedUrl(),
+    getContactInfo(),
+  ]);
 
   return (
     <div className="bg-canvas">
@@ -69,6 +75,47 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             ) eklendikçe burada görünecek.
           </p>
         )}
+
+        <section id="referans-projeler" className="mt-20 max-w-3xl">
+          <SectionEyebrow>Referanslar</SectionEyebrow>
+          <h2 className="font-display text-display-md text-ink">Referans projelerimiz.</h2>
+          <div className="mt-6 space-y-4 text-inkMuted">
+            <p>
+              Kentsel dönüşümde bir müteahhitle anlaşmadan önce firmanın referans projelerine bakmak, en sağlıklı
+              karar yollarından biridir. Bu sayfadaki binalar bizim referanslarımızdır: her biri Bakırköy ve
+              İstanbul&apos;da hak sahipleriyle birlikte yürüttüğümüz, adresi belli gerçek işlerdir.
+            </p>
+            <p>
+              Örneğin{" "}
+              <Link href="/projeler/bakirkoy-yeni-incirli-yolu-no-23-mine-apt" className={linkClass}>
+                Yeni İncirli Yolu No:23 Mine Apartmanı
+              </Link>{" "}
+              2020&apos;de,{" "}
+              <Link href="/projeler/bakirkoy-incirli-cad-no-16-defne-apt" className={linkClass}>
+                İncirli Caddesi No:16 Defne Apartmanı
+              </Link>{" "}
+              ise 2023&apos;te tamamlanarak hak sahiplerine teslim edildi.{" "}
+              <Link href="/projeler/bakirkoy-zuhuratbaba-cad-dort-yol-kosesi" className={linkClass}>
+                Zuhuratbaba Caddesi dört yol köşesindeki
+              </Link>{" "}
+              binamızın inşaatı ise sürüyor. Aşağıdaki listede, son 10 yılda iskanını alarak teslim ettiğimiz binaları
+              mahalle, ada / parsel ve iskan tarihiyle; ruhsat aşamasındaki işlerimizi de güncel durumlarıyla
+              görebilirsiniz.
+            </p>
+            <p>
+              Referanslarımızı değerlendirirken binaları yerinde görmenizi ve aklınıza takılanları doğrudan bize
+              sormanızı öneririz. Binanız için ücretsiz keşif ve bilgi almak için{" "}
+              <a href={`tel:${contact.phoneHref}`} className={linkClass}>
+                hemen arayın ({contact.phone})
+              </a>{" "}
+              ya da{" "}
+              <Link href="/iletisim" className={linkClass}>
+                iletişim
+              </Link>{" "}
+              sayfamızdan bize ulaşın.
+            </p>
+          </div>
+        </section>
 
         <TrackRecordSection className="mt-20" />
 
