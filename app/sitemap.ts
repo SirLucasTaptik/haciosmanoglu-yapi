@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/istanbul-kentsel-donusum-kira-yardimi-ne-kadar`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/bakirkoy-kentsel-donusum-kat-izni`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/kentsel-donusum-istanbul-yarisi-bizden`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/yarisi-bizden-ve-devlet-destekleri`, lastModified: buildTime, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/blog`, lastModified: buildTime, changeFrequency: "weekly", priority: 0.7 },
   ];
 
