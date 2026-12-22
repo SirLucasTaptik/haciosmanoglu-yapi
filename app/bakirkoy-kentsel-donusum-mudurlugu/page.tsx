@@ -223,6 +223,10 @@ export default async function BakirkoyKentselDonusumMudurluguPage() {
                 1984&apos;te kurulan firmamız, 2010&apos;dan bu yana çalışmalarını Bakırköy&apos;de yoğunlaştırıyor ve
                 ofisimiz Kartaltepe&apos;de, İncirli Caddesi üzerinde. Zuhuratbaba Mahallesi&apos;ndeki Mine Apartmanı
                 (Yeni İncirli Yolu No:23) 2020 yılında tamamlanarak hak sahiplerine teslim edildi.{" "}
+                <Link href="/projeler/bakirkoy-yuce-tarla-cad-makkas" className={linkClass}>
+                  Yüce Tarla Caddesi&apos;ndeki Makkas binamız
+                </Link>{" "}
+                da tamamlanarak teslim edildi.{" "}
                 <Link href="/projeler/bakirkoy-zuhuratbaba-cad-dort-yol-kosesi" className={linkClass}>
                   Zuhuratbaba Caddesi dört yol köşesindeki projemizin
                 </Link>{" "}
