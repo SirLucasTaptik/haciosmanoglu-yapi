@@ -14,6 +14,7 @@ const FOOTER_LINKS = [
   { href: "/istanbul-kentsel-donusum-kira-yardimi-ne-kadar", label: "Kentsel Dönüşüm Kira Yardımı" },
   { href: "/bakirkoy-kentsel-donusum-kat-izni", label: "Bakırköy Kentsel Dönüşüm Kat İzni" },
   { href: "/kentsel-donusum-istanbul-yarisi-bizden", label: "Kentsel Dönüşüm İstanbul Yarısı Bizden" },
+  { href: "/deprem-yonetmeligine-uygun-insaat-neden-onemlidir", label: "Deprem Yönetmeliğine Uygun İnşaat" },
   { href: "/blog", label: "Blog" },
   { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
   { href: "/hakkimizda", label: "Hakkımızda" },
