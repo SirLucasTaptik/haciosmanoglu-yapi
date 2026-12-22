@@ -69,7 +69,11 @@ const STEPS: { title: string; body: ReactNode }[] = [
         <p>
           6306 sayılı Kanun kapsamında resmi riskli yapı tespiti, Bakanlık tarafından lisanslandırılmış kurum ve
           kuruluşlar aracılığıyla gerçekleştirilir. Tespit sürecinde binanın teknik özellikleri ve ilgili mevzuatta
-          belirtilen kriterler değerlendirilir.
+          belirtilen kriterler değerlendirilir. Binadan beton numunesi alınmasını da içeren adımları{" "}
+          <Link href="/riskli-yapi-tespiti-ve-karot" className="font-medium text-gold-dark underline underline-offset-4">
+            riskli yapı tespiti ve karot
+          </Link>{" "}
+          sayfamızda anlatıyoruz.
         </p>
         <p>Riskli yapı tespiti ve başvuru süreçleri hakkında resmi bilgiye e-Devlet üzerinden ulaşabilirsiniz:</p>
         <LinkList
