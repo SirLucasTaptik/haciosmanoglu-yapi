@@ -177,7 +177,11 @@ export default async function KentselDonusumAvukatiBakirkoyPage() {
                 <Link href="/blog/kat-karsiligi-sozlesmesi-dikkat-edilecek-10-madde" className={linkClass}>
                   kat karşılığı sözleşmesinde dikkat edilecek 10 madde
                 </Link>{" "}
-                yazımızda topladık.
+                yazımızda topladık. Birden fazla firmadan teklif aldıysanız{" "}
+                <Link href="/muteahhit-secimi-ve-teklif-karsilastirma" className={linkClass}>
+                  müteahhit tekliflerini nasıl karşılaştıracağınızı
+                </Link>{" "}
+                ayrı bir sayfada anlattık.
               </p>
             </section>
 

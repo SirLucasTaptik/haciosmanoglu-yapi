@@ -408,7 +408,14 @@ export default async function BakirkoyGuidePage() {
               <p>
                 Bakırköy kentsel dönüşüm firması arayışında yalnızca teklif edilen daire sayısına veya inşaat süresine
                 odaklanmak yeterli değildir. Doğru firma seçimi, projenin güvenliği ve uzun vadeli başarısı açısından
-                önemlidir. Firma seçerken şu kriterler değerlendirilmelidir:
+                önemlidir. Gelen teklifleri yan yana koyup kıyaslamak için{" "}
+                <Link
+                  href="/muteahhit-secimi-ve-teklif-karsilastirma"
+                  className="font-medium text-gold-dark underline underline-offset-4"
+                >
+                  müteahhit seçimi ve teklif karşılaştırma
+                </Link>{" "}
+                sayfamıza da göz atabilirsiniz. Firma seçerken şu kriterler değerlendirilmelidir:
               </p>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {CRITERIA.map((c, i) => (
