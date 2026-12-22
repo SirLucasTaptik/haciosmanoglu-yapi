@@ -45,6 +45,7 @@ const TOC = [
   { id: "belediye", label: "Bakırköy Kentsel Dönüşüm Müdürlüğü" },
   { id: "ibb", label: "İBB'nin rolü" },
   { id: "devlet-destekleri", label: "Devlet destekleri" },
+  { id: "istanbul-kentsel-donusum-destegi", label: "İstanbul kentsel dönüşüm desteği" },
   { id: "hukuki-surec", label: "Hukuki süreç" },
   { id: "sss", label: "Sıkça sorulan sorular" },
 ];
@@ -217,6 +218,25 @@ const ISTANBUL_FAQ = [
   },
 ];
 
+const DESTEK_FAQ = [
+  {
+    q: "İstanbul kentsel dönüşüm desteği için başvuru nereye yapılır?",
+    a: "6306 sayılı Kanun kapsamındaki kira yardımı başvurusu e-Devlet üzerinden yapılabilir. Kredi faiz desteği ve muafiyetlerle ilgili güncel koşullar için Kentsel Dönüşüm Başkanlığı ve Bakanlığın İstanbul'daki resmi bilgilendirme sayfaları esas alınmalıdır.",
+  },
+  {
+    q: "Bakırköy Belediyesi kentsel dönüşüm kira yardımı hakkında kime danışabilirim?",
+    a: "Bakırköy'deki uygulama ve yönlendirme için Bakırköy Belediyesi Kentsel Dönüşüm Müdürlüğü ile görüşebilirsiniz. 6306 sayılı Kanun kapsamındaki kira yardımının tutarı ve şartları ise Bakanlığın resmi kaynaklarında yayımlanır.",
+  },
+  {
+    q: "Kira yardımı başvurusunu ne zaman kontrol etmeliyim?",
+    a: "Başvuru koşulları ve süreleri güncel mevzuata bağlıdır. Tahliye ve yıkım takvimi belli olduğunda resmi sayfadaki şartları kontrol etmeniz hak kaybı yaşamamanız için önemlidir.",
+  },
+  {
+    q: "Hacıosmanoğlu Yapı devlet desteklerini sağlıyor mu?",
+    a: "Hayır. Destekleri ilgili resmi kurumlar sağlar ve başvuruları onlar sonuçlandırır. Biz, bizimle çalışan maliklerle güncel koşulları birlikte kontrol ediyor ve dönüşüm takvimini başvuru ve tahliye adımlarıyla uyumlu planlıyoruz.",
+  },
+];
+
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -277,7 +297,7 @@ export default async function BakirkoyGuidePage() {
       mainEntityOfPage: `${siteUrl}${PATH}`,
       image: `${siteUrl}/projects/defne-apt.jpg`,
       datePublished: "2026-12-11",
-      dateModified: "2026-12-11",
+      dateModified: "2026-12-22",
       author: { "@type": "Organization", name: "Hacıosmanoğlu Yapı", url: siteUrl },
       publisher: {
         "@type": "Organization",
@@ -289,7 +309,7 @@ export default async function BakirkoyGuidePage() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [...ISTANBUL_FAQ, ...FAQ].map((f) => ({
+      mainEntity: [...ISTANBUL_FAQ, ...DESTEK_FAQ, ...FAQ].map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -600,6 +620,79 @@ export default async function BakirkoyGuidePage() {
                   { href: "https://www.mevzuat.gov.tr/", label: "6306 Sayılı Kanun ve Uygulama Yönetmeliği" },
                 ]}
               />
+            </Section>
+
+            <Section id="istanbul-kentsel-donusum-destegi" title="İstanbul kentsel dönüşüm desteği: kimler, nasıl yararlanır?">
+              <p>
+                İstanbul kentsel dönüşüm desteği, riskli yapı olarak tespit edilen binalarda yaşayan malikler ve
+                kiracılar için 6306 sayılı Kanun kapsamında tanımlanmış resmi destekleri ifade eder. Kira yardımı, kredi
+                faiz desteği ile harç ve vergi muafiyetleri bunların başında gelir. Bu desteklerden yararlanabilmek için
+                önce binanın lisanslı bir kuruluş tarafından riskli yapı olarak tespit edilmesi gerekir; ardından her
+                destek kendi başvuru şartlarına göre değerlendirilir.
+              </p>
+              <h3 className="pt-2 text-xl font-semibold text-ink">Destek sürecinde izlenen adımlar</h3>
+              <Bullets
+                items={[
+                  "Binanın lisanslı kuruluş aracılığıyla riskli yapı tespitinin yaptırılması",
+                  "Tahliye takvimi netleştiğinde kira yardımı başvurusunun e-Devlet üzerinden yapılması",
+                  "Kredi faiz desteği ve muafiyetler için güncel şartların resmi kaynaklardan kontrol edilmesi",
+                  "Yüklenici sözleşmesinde inşaat süresi ve teslim koşullarının açıkça yazılması",
+                ]}
+              />
+              <h3 className="pt-2 text-xl font-semibold text-ink">Bakırköy Belediyesi kentsel dönüşüm kira yardımı</h3>
+              <p>
+                Bakırköy&apos;de oturan malikler, kira yardımı için belediyeye mi başvurmaları gerektiğini sıkça soruyor.
+                6306 sayılı Kanun kapsamındaki kira yardımının tutarı, süresi ve şartları Bakanlık tarafından belirlenir
+                ve başvuru e-Devlet üzerinden yapılabilir. Bakırköy&apos;deki uygulamaya dair yönlendirme almak için ise
+                yukarıda iletişim bilgilerini paylaştığımız Bakırköy Belediyesi Kentsel Dönüşüm Müdürlüğü ile
+                görüşebilirsiniz. Güncel tutarın hangi resmi kaynaktan öğrenileceğini{" "}
+                <Link
+                  href="/istanbul-kentsel-donusum-kira-yardimi-ne-kadar"
+                  className="font-medium text-gold-dark underline underline-offset-4"
+                >
+                  İstanbul kentsel dönüşüm kira yardımı ne kadar
+                </Link>{" "}
+                yazımızda ayrıca anlattık.
+              </p>
+              <h3 className="pt-2 text-xl font-semibold text-ink">Bu süreçte Hacıosmanoğlu Yapı ne yapar?</h3>
+              <p>
+                Destekleri resmi kurumlar sağlar; biz bu başvuruları sonuçlandırmıyoruz. 1984&apos;ten bu yana
+                İstanbul&apos;da, 2010&apos;dan bu yana ise Bakırköy&apos;de dönüşüm projeleri yürüten bir firma olarak
+                rolümüz, binanızın teknik sürecini destek başvurularıyla uyumlu ilerletmektir. Ücretsiz keşifle binayı
+                yerinde inceliyor, kat karşılığı veya nakit anlaşma seçeneklerini birlikte değerlendiriyor; tahliye,
+                yıkım ve inşaat takvimini maliklerle paylaşıyoruz. Böylece kira yardımı gibi başvuruların zamanlamasını
+                takvimle birlikte planlayabilirsiniz. Tamamladığımız binaları{" "}
+                <Link href="/projeler" className="font-medium text-gold-dark underline underline-offset-4">
+                  projeler
+                </Link>{" "}
+                sayfasında görebilir, binanız için{" "}
+                <Link href="/iletisim" className="font-medium text-gold-dark underline underline-offset-4">
+                  iletişim
+                </Link>{" "}
+                sayfasından ya da telefonla bize ulaşabilirsiniz.
+              </p>
+              <div className="divide-y divide-black/8 rounded-3xl bg-white px-6 shadow-sm md:px-8">
+                {DESTEK_FAQ.map((f) => (
+                  <details key={f.q} className="group py-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                      <h3>{f.q}</h3>
+                      <ChevronDown
+                        size={18}
+                        className="shrink-0 text-gold transition-transform group-open:rotate-180"
+                      />
+                    </summary>
+                    <p className="mt-3 text-sm leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button href={`tel:${contact.phoneHref}`}>
+                  <Phone size={16} /> Hemen arayın: {contact.phone}
+                </Button>
+                <Button href="/iletisim" variant="outline">
+                  İletişim sayfası <ArrowRight size={16} />
+                </Button>
+              </div>
             </Section>
 
             <Section id="hukuki-surec" title="Kentsel dönüşüm avukatı Bakırköy: hukuki süreçte nelere dikkat edilmeli?">
