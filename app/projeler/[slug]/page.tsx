@@ -11,7 +11,59 @@ import { Footer } from "@/components/layout/Footer";
 import { LocationCard } from "@/components/ui/LocationCard";
 import { ProcessStepsSection } from "@/components/sections/ProcessStepsSection";
 import { FaqList } from "@/components/sections/FaqList";
-import { getAllProjectSlugs, getProjectBySlug } from "@/lib/sanity/content";
+import { getAllProjectSlugs, getContactInfo, getProjectBySlug } from "@/lib/sanity/content";
+import Link from "next/link";
+import { Phone } from "lucide-react";
+import { COMPLETED_WORKS, ONGOING_WORKS } from "@/lib/data/trackRecord";
+
+const ZUHURATBABA_SLUG = "bakirkoy-zuhuratbaba-cad-dort-yol-kosesi";
+const linkClass = "font-medium text-gold-dark underline underline-offset-4";
+
+async function ZuhuratbabaSection() {
+  const contact = await getContactInfo();
+  const completedHere = COMPLETED_WORKS.filter((w) => w.neighborhood === "Zuhuratbaba Mah.").length;
+  const ongoingHere = ONGOING_WORKS.filter((w) => w.neighborhood === "Zuhuratbaba Mah.").length;
+  return (
+    <section className="mt-16 max-w-3xl">
+      <SectionEyebrow>Mahalle</SectionEyebrow>
+      <h2 className="font-display text-display-md text-ink">Zuhuratbaba&apos;da kentsel dönüşüm ve projelerimiz</h2>
+      <div className="mt-6 space-y-4 text-base leading-relaxed text-inkMuted">
+        <p>
+          Zuhuratbaba (aramalarda sık sık &quot;Zuhurat Baba&quot; diye ayrı da yazılır), Bakırköy&apos;de en çok bina
+          teslim ettiğimiz mahalledir. Zuhuratbaba Caddesi&apos;ndeki bu dört yol köşesi projemiz de mahalledeki
+          işlerimizden biri; inşaatı devam ediyor.
+        </p>
+        <p>
+          Resmi ada / parsel kayıtlarına göre son 10 yılda Zuhuratbaba Mahallesi&apos;nde iskanını alarak teslim
+          ettiğimiz {completedHere} bina bulunuyor; mahallede {ongoingHere} projemizin de ruhsat işlemleri sürüyor.
+          Bunlardan bazılarını yerinde görebilirsiniz: Yeni İncirli Yolu No:23&apos;teki{" "}
+          <Link href="/projeler/bakirkoy-yeni-incirli-yolu-no-23-mine-apt" className={linkClass}>
+            Mine Apartmanı
+          </Link>{" "}
+          2020&apos;de, Zümrütbahçe Sokak No:11&apos;deki{" "}
+          <Link href="/projeler/bakirkoy-zumrutbahce-sk-no-11-mine-apt" className={linkClass}>
+            Mine Apartmanı
+          </Link>{" "}
+          ise 2023&apos;te hak sahiplerine teslim edildi.
+        </p>
+        <p>
+          Zuhuratbaba&apos;da binanız için kentsel dönüşümü düşünüyorsanız, tamamlanan ve devam eden tüm işlerimizi{" "}
+          <Link href="/projeler" className={linkClass}>
+            Projeler
+          </Link>{" "}
+          sayfasında inceleyebilir,{" "}
+          <Link href="/iletisim" className={linkClass}>
+            iletişim
+          </Link>{" "}
+          sayfasından ya da telefonla bize ulaşabilirsiniz.
+        </p>
+      </div>
+      <Button href={`tel:${contact.phoneHref}`} className="mt-6">
+        <Phone size={16} /> Hemen arayın: {contact.phone}
+      </Button>
+    </section>
+  );
+}
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -100,6 +152,8 @@ export default async function ProjectDetailPage({ params }: Props) {
             className="mt-8 max-w-5xl"
           />
         </div>
+
+        {project.slug === ZUHURATBABA_SLUG && <ZuhuratbabaSection />}
 
         <ProcessStepsSection className="mt-16 max-w-5xl" />
 
