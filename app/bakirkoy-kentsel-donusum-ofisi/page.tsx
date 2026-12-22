@@ -214,7 +214,11 @@ export default async function BakirkoyKentselDonusumOfisiPage() {
                 <Link href="/bakirkoy-kentsel-donusum-rehberi" className={linkClass}>
                   Bakırköy Kentsel Dönüşüm Rehberi
                 </Link>{" "}
-                sayfamızda bulabilirsiniz.
+                sayfamızda bulabilirsiniz. Süreç, mevzuat ve sözleşmelerle ilgili diğer yazılarımıza{" "}
+                <Link href="/blog" className={linkClass}>
+                  kentsel dönüşüm blogumuzdan
+                </Link>{" "}
+                ulaşabilirsiniz.
               </p>
             </section>
 
