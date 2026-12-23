@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -41,6 +41,7 @@ const TOC = [
   { id: "neden-onemli", label: "Neden önemli?" },
   { id: "surec", label: "Süreç nasıl işler?" },
   { id: "firma-secimi", label: "Firma seçimi" },
+  { id: "basvuru-teklif-fiyat", label: "Başvuru, teklif ve fiyat" },
   { id: "istanbul-kentsel-donusum", label: "İstanbul kentsel dönüşüm" },
   { id: "belediye", label: "Bakırköy Kentsel Dönüşüm Müdürlüğü" },
   { id: "ibb", label: "İBB'nin rolü" },
@@ -301,7 +302,7 @@ export default async function BakirkoyGuidePage() {
       mainEntityOfPage: `${siteUrl}${PATH}`,
       image: `${siteUrl}/projects/defne-apt.jpg`,
       datePublished: "2026-12-11",
-      dateModified: "2026-12-22",
+      dateModified: "2026-12-23",
       author: { "@type": "Organization", name: "Hacıosmanoğlu Yapı", url: siteUrl },
       publisher: {
         "@type": "Organization",
@@ -345,6 +346,14 @@ export default async function BakirkoyGuidePage() {
             Bakırköy ve İstanbul Kentsel Dönüşüm Rehberi: Süreç, Başvuru, Devlet Destekleri ve Bakırköy Kentsel Dönüşüm Firmaları
           </h1>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-inkMuted">
+            <p className="font-medium text-ink">
+              Bakırköy&apos;de güvenilir bir kentsel dönüşüm firması ararken bölgede bitirdiği binaları adresiyle
+              gösterebilen, sözleşmesini ve inşaat takvimini yazılı olarak sunan yüklenicilere bakmanızı öneririz.
+              Hacıosmanoğlu Yapı 1984&apos;ten bu yana İstanbul&apos;da, 2010&apos;dan bu yana Bakırköy&apos;de kentsel
+              dönüşüm projeleri yürütüyor; ofisimiz Kartaltepe&apos;de ve binanızı ücretsiz keşifle yerinde inceliyoruz.
+              Resmi işlemler içinse Bakırköy Belediyesi Kentsel Dönüşüm Müdürlüğü&apos;ne, riskli yapı tespiti için
+              Bakanlıkça lisanslandırılmış kuruluşlara başvurulur.
+            </p>
             <p>
               Bakırköy kentsel dönüşüm süreci, İstanbul&apos;da güvenli ve modern yaşam alanları oluşturmak isteyen bina
               sahipleri için önemli bir konudur. Özellikle deprem riski, eski yapı stoku, bina güvenliği ve yenileme
@@ -455,6 +464,71 @@ export default async function BakirkoyGuidePage() {
                 </Link>{" "}
                 sayfasında inceleyebilirsiniz.
               </p>
+            </Section>
+
+            <Section
+              id="basvuru-teklif-fiyat"
+              title="Kentsel dönüşümde kime başvurulur, teklif nasıl alınır, fiyat nasıl belirlenir?"
+            >
+              <h3 className="text-xl font-semibold text-ink">Bakırköy&apos;de kentsel dönüşüm için kime başvurmalıyım?</h3>
+              <p>
+                Başvurulacak yer, işin hangi aşamasında olduğunuza göre değişir. Binanızın riskli olup olmadığını resmi
+                olarak öğrenmek için Bakanlıkça lisanslandırılmış bir kuruluşa, Bakırköy&apos;deki uygulamalar hakkında
+                bilgi almak için aşağıda iletişim bilgilerini verdiğimiz{" "}
+                <a href="#belediye" className="font-medium text-gold-dark underline underline-offset-4">
+                  Bakırköy Belediyesi Kentsel Dönüşüm Müdürlüğü
+                </a>
+                &apos;ne başvurursunuz. Binanın yıkılıp yeniden yapılması içinse bir yükleniciyle, yani müteahhitle
+                anlaşmanız gerekir; bu aşamada keşif ve teklif için bize de ulaşabilirsiniz.
+              </p>
+
+              <h3 className="pt-2 text-xl font-semibold text-ink">Hacıosmanoğlu Yapı&apos;dan nasıl teklif alırım?</h3>
+              <p>
+                Telefon, WhatsApp veya e-posta ile ulaşmanız yeterli. Önce binanızı yerinde inceleyip ön değerlendirmeyi
+                ücretsiz yapıyoruz. Ardından binanın imar durumu ve maliklerin beklentileri doğrultusunda kat karşılığı
+                veya nakit anlaşma seçeneklerinden hangisinin uygun olduğunu birlikte belirliyoruz. Sözleşmelerimizi
+                riskli yapı mevzuatına uyumlu hazırlıyor, taahhüt ettiğimiz teslim tarihine bağlı bir inşaat takvimi
+                sunuyoruz.
+              </p>
+
+              <h3 className="pt-2 text-xl font-semibold text-ink">İstanbul&apos;da kentsel dönüşüm fiyatları ne kadar?</h3>
+              <p>
+                Herkese uyan tek bir kentsel dönüşüm fiyatı yoktur; tutar binanın büyüklüğüne, imar koşullarına ve
+                seçilen anlaşma modeline göre değişir. Kat karşılığı modelde inşaat masraflarını firmamız üstlenir ve
+                malikler yeni binadan önceden belirlenen oranda bağımsız bölüm alır. Nakit modelde ise inşaat bedelini
+                malikler karşılar. Bu nedenle binanıza özel teklifi keşfin ardından hazırlıyoruz.
+              </p>
+
+              <h3 className="pt-2 text-xl font-semibold text-ink">
+                Kentsel dönüşüm firmalarını nasıl karşılaştırırım, yorumlara nereden bakarım?
+              </h3>
+              <p>
+                Firmaların bitirdiği binaları gezmek ve orada oturanlarla konuşmak, en güvenilir yorum kaynağıdır.
+                Tekliflerin aynı ölçütlerle nasıl yan yana konacağını{" "}
+                <Link
+                  href="/muteahhit-secimi-ve-teklif-karsilastirma"
+                  className="font-medium text-gold-dark underline underline-offset-4"
+                >
+                  müteahhit seçimi ve teklif karşılaştırma
+                </Link>{" "}
+                sayfamızda anlattık. Bizim Bakırköy&apos;deki binalarımızı{" "}
+                <Link href="/projeler" className="font-medium text-gold-dark underline underline-offset-4">
+                  projeler
+                </Link>{" "}
+                sayfasında adresleriyle görebilir, bizimle çalışanların yorumlarını{" "}
+                <ExternalLink href={contact.googleProfileUrl}>Google işletme profilimizde</ExternalLink> okuyabilirsiniz.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button href={`tel:${contact.phoneHref}`}>
+                  <Phone size={16} /> Hemen arayın: {contact.phone}
+                </Button>
+                <Button href={`https://wa.me/${contact.whatsappNumber}`} variant="outline">
+                  <MessageCircle size={16} /> WhatsApp
+                </Button>
+                <Button href={`mailto:${contact.email}`} variant="outline">
+                  <Mail size={16} /> E-posta
+                </Button>
+              </div>
             </Section>
 
             <Section id="istanbul-kentsel-donusum" title="İstanbul kentsel dönüşüm: bölge deneyimimiz ve çalışma şeklimiz">
