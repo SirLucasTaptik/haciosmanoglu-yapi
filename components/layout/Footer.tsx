@@ -17,6 +17,7 @@ const FOOTER_LINKS = [
   { href: "/kentsel-donusum-istanbul-yarisi-bizden", label: "Kentsel Dönüşüm İstanbul Yarısı Bizden" },
   { href: "/muteahhit-secimi-ve-teklif-karsilastirma", label: "Müteahhit Seçimi ve Teklif Karşılaştırma" },
   { href: "/riskli-yapi-tespiti-ve-karot", label: "Riskli Yapı Tespiti ve Karot" },
+  { href: "/deprem-yonetmeligine-uygun-insaat-neden-onemlidir", label: "Deprem Yönetmeliğine Uygun İnşaat" },
   { href: "/blog", label: "Blog" },
   { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
   { href: "/hakkimizda", label: "Hakkımızda" },
