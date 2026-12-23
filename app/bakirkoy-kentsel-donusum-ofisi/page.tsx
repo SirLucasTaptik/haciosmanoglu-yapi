@@ -28,6 +28,10 @@ const linkClass = "font-medium text-gold-dark underline underline-offset-4";
 
 const FAQ = [
   {
+    q: "Bakırköy'de binam için nasıl teklif alırım?",
+    a: "Telefon, WhatsApp veya e-postayla bize ulaşmanız yeterli. Önce binanızı yerinde görüp ücretsiz keşif yapıyor, kat karşılığı ya da nakit anlaşma seçeneklerinden size uygun olanı keşfin ardından sizinle birlikte belirliyoruz.",
+  },
+  {
     q: "Hacıosmanoğlu Yapı'nın Bakırköy'deki ofisi nerede?",
     a: "Ofisimiz Kartaltepe Mahallesi'nde, İncirli Caddesi No:16/1 adresinde bulunuyor. Gelmeden önce telefon ya da WhatsApp ile haber vermeniz, sizi doğru kişiyle buluşturmamızı kolaylaştırır.",
   },
@@ -112,6 +116,35 @@ export default async function BakirkoyKentselDonusumOfisiPage() {
           </header>
 
           <div className="mt-12 space-y-12 text-base leading-relaxed text-inkMuted">
+            <section className="space-y-4">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
+                Bakırköy&apos;de inşaat için kime başvurmalı, nasıl teklif alınır?
+              </h2>
+              <p>
+                Bakırköy&apos;de konut inşaatı veya kentsel dönüşüm için bölgede çalışan, bitirdiği binaları adresiyle
+                gösterebilen bir yapı firmasına başvurmanızı öneririz. Hacıosmanoğlu Yapı 2010&apos;dan bu yana
+                Bakırköy&apos;de çalışıyor ve ofisi Kartaltepe&apos;de. Teklif almak için bizi arayabilir, WhatsApp&apos;tan
+                ya da e-postayla yazabilirsiniz; önce binanızı ücretsiz keşifle yerinde inceliyor, teklifimizi bu
+                inceleme üzerinden hazırlıyoruz.
+              </p>
+              <ol className="list-decimal space-y-2 pl-5">
+                <li>Telefon, WhatsApp veya e-postayla ulaşın ya da Kartaltepe&apos;deki ofisimize gelin.</li>
+                <li>Binanızın adresini, tapu bilgilerini ve varsa teknik raporlarını paylaşın.</li>
+                <li>Binanıza gelip ücretsiz keşif ve ön değerlendirme yapalım.</li>
+                <li>
+                  Kat karşılığı veya nakit anlaşma seçeneklerinden binanıza uygun olanı maliklerle birlikte belirleyelim.
+                </li>
+                <li>Sözleşme taslağını maddeleriyle birlikte gözden geçirin; dilerseniz avukatınıza inceletin.</li>
+              </ol>
+              <p>
+                Birden fazla firmadan teklif alıyorsanız teklifleri aynı ölçütlerle yan yana koymak için{" "}
+                <Link href="/muteahhit-secimi-ve-teklif-karsilastirma" className={linkClass}>
+                  müteahhit seçimi ve teklif karşılaştırma
+                </Link>{" "}
+                sayfamıza göz atabilirsiniz.
+              </p>
+            </section>
+
             <section className="space-y-4">
               <h2 className="font-display text-3xl font-bold tracking-tight text-ink">
                 Bakırköy kentsel dönüşüm ofisi olarak neler yapıyoruz?
