@@ -16,6 +16,7 @@ const FOOTER_LINKS = [
   { href: "/kentsel-donusumde-mansart-cati", label: "Kentsel Dönüşümde Mansart Çatı" },
   { href: "/kentsel-donusum-istanbul-yarisi-bizden", label: "Kentsel Dönüşüm İstanbul Yarısı Bizden" },
   { href: "/muteahhit-secimi-ve-teklif-karsilastirma", label: "Müteahhit Seçimi ve Teklif Karşılaştırma" },
+  { href: "/bakirkoy-muteahhit-hizmetlerinde-guvenin-ve-kalitenin-adresi", label: "Bakırköy Müteahhit: Güven ve Kalite" },
   { href: "/riskli-yapi-tespiti-ve-karot", label: "Riskli Yapı Tespiti ve Karot" },
   { href: "/blog", label: "Blog" },
   { href: "/binam-riskli-mi", label: "Binam riskli mi?" },
