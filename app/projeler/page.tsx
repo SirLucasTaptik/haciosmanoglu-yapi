@@ -40,7 +40,15 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         <Breadcrumbs items={[{ label: "Ana Sayfa", href: "/" }, { label: "Projeler" }]} />
         <div className="mt-6">
           <SectionEyebrow>Projeler</SectionEyebrow>
-          <h1 className="font-display text-display-lg text-ink">Projelerimiz.</h1>
+          <h1 className="font-display text-display-lg text-ink">Projelerimizden örnekler.</h1>
+          <p className="mt-4 max-w-2xl text-inkMuted">
+            Burada fotoğrafı bulunan projelerimizden bir seçki yer alıyor. Son 10 yılda tamamladığımız ve devam eden tüm
+            işlerin listesini{" "}
+            <a href="#son-10-yil" className={linkClass}>
+              aşağıda
+            </a>{" "}
+            bulabilirsiniz.
+          </p>
         </div>
 
         <div className="mt-8 flex gap-2">
