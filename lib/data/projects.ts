@@ -123,4 +123,21 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
       paragraph("p1", "Bakırköy Yüce Tarla Caddesi'nde yer alan bu bina, tamamlanarak hak sahiplerine teslim edildi."),
     ],
   },
+  {
+    id: "static-yucetarla-cad-camlik-cesme-sk",
+    title: "Yücetarla Cad. – Çamlık Çeşme Sk. Köşesi",
+    slug: "bakirkoy-yucetarla-cad-camlik-cesme-sk-kosesi",
+    status: "completed",
+    district: "Bakırköy",
+    address: "Yücetarla Cad. ile Çamlık Çeşme Sk. kesişimi, Bakırköy / İstanbul",
+    progressPercentage: 100,
+    heroImageUrl: "/projects/yucetarla-cad-camlik-cesme-sk.jpg",
+    galleryUrls: [],
+    description: [
+      paragraph(
+        "p1",
+        "Bakırköy'de Yücetarla Caddesi ile Çamlık Çeşme Sokak'ın kesiştiği köşede yer alan bu bina, tamamlanarak hak sahiplerine teslim edildi.",
+      ),
+    ],
+  },
 ];
