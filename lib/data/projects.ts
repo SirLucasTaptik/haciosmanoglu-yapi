@@ -131,8 +131,8 @@ export const STATIC_PROJECTS: ProjectCardData[] = [
     district: "Bakırköy",
     address: "Yücetarla Cad. ile Çamlık Çeşme Sk. kesişimi, Bakırköy / İstanbul",
     progressPercentage: 100,
-    heroImageUrl: "/projects/yucetarla-cad-camlik-cesme-sk.jpg",
-    galleryUrls: [],
+    heroImageUrl: "/projects/yucetarla-cad-camlik-cesme-sk-aksam.jpg",
+    galleryUrls: ["/projects/yucetarla-cad-camlik-cesme-sk-gunduz.jpg"],
     description: [
       paragraph(
         "p1",
